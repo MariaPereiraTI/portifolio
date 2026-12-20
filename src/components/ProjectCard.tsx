@@ -49,8 +49,9 @@ export default function ProjectCard({ project, index, variant = 'secondary' }: P
                   className={`w-full h-full flex items-center justify-center text-center p-5 ${
                     isFeatured ? 'text-6xl' : 'text-4xl'
                   }`}
+                  aria-hidden="true"
                 >
-                  
+                  {emoji}
                 </div>
               )}
             </div>

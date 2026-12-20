@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { FiGithub, FiLinkedin, FiTwitter, FiMail } from 'react-icons/fi';
-import perfilImg from '../assets/perfil.png';
+import perfilImg from '../assets/perfil.webp';
 import { focusRing, darkIconButton } from '../lib/interaction';
 import { PlusMark, EdgeMarks } from './GridMark';
 import LanguageSwitcher from './LanguageSwitcher';
@@ -143,14 +143,14 @@ export default function Hero() {
           </div>
 
           <EdgeMarks />
-          <PlusMark style={{ left: 'calc(50% - 32px)', bottom: '-5px', transform: 'translateX(-50%)' }} />
-          <PlusMark style={{ left: 'calc(50% + 32px)', bottom: '-5px', transform: 'translateX(-50%)' }} />
+          <PlusMark style={{ left: 'calc(50% - 32px)', bottom: '-8.5px', transform: 'translateX(-50%)' }} />
+          <PlusMark style={{ left: 'calc(50% + 32px)', bottom: '-8.5px', transform: 'translateX(-50%)' }} />
         </div>
 
         <div
           id="hero-mobile-menu"
-          className={`md:hidden overflow-hidden transition-[max-height] duration-300 ease-in-out ${
-            menuOpen ? 'max-h-[260px]' : 'max-h-0'
+          className={`md:hidden overflow-hidden transition-[max-height,visibility] duration-300 ease-in-out ${
+            menuOpen ? 'max-h-[260px] visible' : 'max-h-0 invisible'
           }`}
         >
           <div className="mx-4 flex flex-col border-t border-night">
@@ -311,18 +311,18 @@ export default function Hero() {
 
           <EdgeMarks />
           <div className="hidden md:contents">
-            <PlusMark style={{ left: 172, bottom: '-5px', transform: 'translateX(-50%)' }} />
-            <PlusMark style={{ right: 236, bottom: '-5px', transform: 'translateX(50%)' }} />
+            <PlusMark style={{ left: 172, bottom: '-8.5px', transform: 'translateX(-50%)' }} />
+            <PlusMark style={{ right: 236, bottom: '-8.5px', transform: 'translateX(50%)' }} />
           </div>
           <div className="md:hidden contents">
-            <PlusMark style={{ left: 112, bottom: '-5px', transform: 'translateX(-50%)' }} />
+            <PlusMark style={{ left: 112, bottom: '-8.5px', transform: 'translateX(-50%)' }} />
           </div>
         </div>
       </div>
 
       {/* Linha 3 — Bio */}
       <div className="relative w-full border-b border-night shrink-0">
-        <div className="relative mx-4 md:mx-auto md:w-[90%] md:max-w-[880px] px-7 pt-7 pb-7.5 max-md:px-0">
+        <div className="relative mx-4 md:mx-auto md:w-[90%] md:max-w-[880px] px-7 pt-7 pb-[30px] max-md:px-0">
           <p className="text-[15px] md:text-[17px] leading-[1.75] text-sage max-w-[620px] m-0">
             {t.hero.bioBefore}
             <a href="https://paradevs.io/software-house" className={bioLink}>ParaDevs</a>

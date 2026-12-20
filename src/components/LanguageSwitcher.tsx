@@ -18,11 +18,11 @@ const languages: { code: Code; label: string; lang: Lang }[] = [
  * LanguageContext, so picking PT/EN/ES actually re-translates the page.
  */
 export default function LanguageSwitcher() {
-  const { setLang } = useLanguage();
+  const { lang, setLang } = useLanguage();
   const t = useContent();
-  const [selected, setSelected] = useState<Code>('PT');
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
+  const selected = languages.find((l) => l.lang === lang)?.code;
 
   useEffect(() => {
     if (!open) return;
@@ -77,7 +77,6 @@ export default function LanguageSwitcher() {
                   role="option"
                   aria-selected={isActive}
                   onClick={() => {
-                    setSelected(l.code);
                     setLang(l.lang);
                     setOpen(false);
                   }}

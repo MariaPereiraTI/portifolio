@@ -1,11 +1,12 @@
 import type { Project } from '../types';
-import xiaoleeAgentImg from '../assets/xiaolee-agent.png';
-import xiaoleeLandingImg from '../assets/xiaolee-landing.png';
-import jurisenseImg from '../assets/jurisense.png';
-import xiaoleeMobileImg from '../assets/xiaolee-mobile.png';
-import chegaJuntoImg from '../assets/chegajunto.png';
-import trackfund3Img from '../assets/trackfund3.png';
-import chainplayImg from '../assets/chainplay.png';
+import xiaoleeAgentImg from '../assets/xiaolee-agent.webp';
+import xiaoleeLandingImg from '../assets/xiaolee-landing.webp';
+import jurisenseImg from '../assets/jurisense.webp';
+import xiaoleeMobileImg from '../assets/xiaolee-mobile.webp';
+import chegaJuntoImg from '../assets/chegajunto.webp';
+import trackfund3Img from '../assets/trackfund3.webp';
+import chainplayImg from '../assets/chainplay.webp';
+import chaintaxImg from '../assets/chaintax.webp';
 
 export type ProjectStatic = Omit<Project, 'tag' | 'title' | 'desc'>;
 
@@ -75,5 +76,13 @@ export const projectsStatic: ProjectStatic[] = [
     emoji: '⚽',
     image: chainplayImg,
     isRepo: true,
+  },
+  {
+    tagBg: '#D6B25C',
+    stack: ['React Native', 'Expo', 'TypeScript', 'Go', 'Solana'],
+    url: 'https://chaintax-site.vercel.app/',
+    mockBg: 'linear-gradient(135deg,#0F1F1A,#1F3D30)',
+    emoji: '🧾',
+    image: chaintaxImg,
   },
 ];

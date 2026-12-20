@@ -137,7 +137,7 @@ export const content: Record<Lang, Content> = {
         {
           tag: 'Maratona Tech 2024 · Olimpíada Nacional de Soluções Tecnológicas',
           title: '35º lugar nacional entre mais de 2 mil escolas',
-          desc: 'Ainda no CETI Liceu Parnaibano, participei da Maratona Tech 2024 com a Saude na Zona Rural — um chatbot criado para levar informação, suporte e saúde á zonas rurais a zonas rurais. Nossa equipe conquistou o 35º lugar entre mais de 2 mil escolas e 200 mil estudantes de todo o Brasil.',
+          desc: 'Ainda no CETI Liceu Parnaibano, participei da Maratona Tech 2024 com a Saúde na Zona Rural — um chatbot criado para levar informação, suporte e saúde a zonas rurais. Nossa equipe conquistou o 35º lugar entre mais de 2 mil escolas e 200 mil estudantes de todo o Brasil.',
           stats: [
             { value: '35º', label: 'lugar entre +2 mil escolas' },
             { value: '200 mil+', label: 'estudantes em todo o Brasil' },
@@ -190,6 +190,11 @@ export const content: Record<Lang, Content> = {
           tag: 'App · Web3 & Games',
           title: 'ChainPlay',
           desc: 'Minigames de futebol com apostas on-chain na Solana, usando dados reais da Copa do Mundo. Cada aposta gera um NFT-ticket que resgata o prêmio. Desenvolvido na ParaDevs.',
+        },
+        {
+          tag: 'App Mobile · Web3',
+          title: 'ChainTax',
+          desc: 'App Android somente leitura que dá a cada transação de uma carteira Solana o valor em dólar do momento em que ela aconteceu, mostrando a fonte e a prova de cada número. Criado para o hackathon Long Tail (CoinGecko × Superteam).',
         },
       ],
     },
@@ -326,6 +331,11 @@ export const content: Record<Lang, Content> = {
           title: 'ChainPlay',
           desc: 'Football minigames with on-chain betting on Solana, powered by real World Cup data. Every bet mints an NFT ticket that redeems the prize. Built at ParaDevs.',
         },
+        {
+          tag: 'Mobile App · Web3',
+          title: 'ChainTax',
+          desc: 'A read-only Android app that gives every transaction in a Solana wallet its US dollar value at the moment it happened, showing the source and proof behind each number. Built for the Long Tail hackathon (CoinGecko × Superteam).',
+        },
       ],
     },
     skills: {
@@ -460,6 +470,11 @@ export const content: Record<Lang, Content> = {
           tag: 'App · Web3 & Games',
           title: 'ChainPlay',
           desc: 'Minijuegos de fútbol con apuestas on-chain en Solana, con datos reales del Mundial. Cada apuesta genera un NFT-ticket que canjea el premio. Desarrollado en ParaDevs.',
+        },
+        {
+          tag: 'App Móvil · Web3',
+          title: 'ChainTax',
+          desc: 'App Android de solo lectura que asigna a cada transacción de una billetera Solana su valor en dólares del momento en que ocurrió, mostrando la fuente y la prueba de cada número. Creada para el hackathon Long Tail (CoinGecko × Superteam).',
         },
       ],
     },

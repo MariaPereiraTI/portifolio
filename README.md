@@ -20,43 +20,39 @@ npm run preview
 
 - React 18 + TypeScript
 - Vite
-- Tailwind CSS (utilitários — sem CSS custom além dos diretivas @tailwind)
+- Tailwind CSS (mais poucas regras próprias em `src/index.css`)
 
 ## Arquitetura
 
 ```
 src/
-  components/     um componente por arquivo, responsabilidade única
-    Navbar.tsx
-    BackgroundBlobs.tsx
-    SectionHeading.tsx     reutilizado por About/Projects/Skills/Experience
-    Hero.tsx
+  components/     um componente por arquivo
+    Hero.tsx               navbar, perfil e bio
     About.tsx / HighlightCard.tsx
     Projects.tsx / ProjectCard.tsx
-    Skills.tsx / SkillGroupCard.tsx
+    Skills.tsx / SkillGroupRow.tsx
     Experience.tsx / ExperienceItem.tsx
-    Contact.tsx
-    Footer.tsx
-  data/           conteúdo tipado, sem JSX — edite aqui para atualizar textos/links
-    about.ts
-    projects.ts
-    skills.ts
-    experience.ts
-    socialLinks.ts
-  types.ts        interfaces compartilhadas (AboutHighlight, Project, SkillGroup, ExperienceEntry, SocialLinks)
-  assets/         imagens (foto de perfil, screenshots dos projetos)
-  App.tsx         composição das seções, sem lógica própria
+    Contact.tsx / Footer.tsx
+    SectionHeading.tsx, BorderedColumn.tsx, SectionDivider.tsx,
+    GridMark.tsx, BackgroundGeometry.tsx, Reveal.tsx, LanguageSwitcher.tsx
+  data/           dados sem tradução (links, stacks, imagens)
+  i18n/           textos em PT, EN e ES (content.ts) e contexto de idioma
+  hooks/, lib/    animação de entrada e classes compartilhadas
+  types.ts        interfaces compartilhadas
+  assets/         imagens em WebP
+  App.tsx         composição das seções
   main.tsx        bootstrap do React
 ```
 
 Princípios seguidos:
 - **Separação de dados e apresentação**: conteúdo (`data/`) tipado via `types.ts`, nunca misturado com JSX de layout.
 - **Um componente, uma responsabilidade**: seções (`Projects`, `Skills`, `Experience`) orquestram listas; os itens (`ProjectCard`, `SkillGroupCard`, `ExperienceItem`) cuidam da apresentação individual.
-- **Estilo via Tailwind**: cores da marca (roxo/violeta) e fontes registradas em `tailwind.config.js` (`primary`, `primary-dark`, `primary-light`, `primary-pale`, `ink`, `font-heading`, `font-body`) — sem CSS solto.
+- **Estilo via Tailwind**: paleta verde e fonte Archivo registradas em `tailwind.config.js`.
 - **Tipagem estrita**: `tsconfig.json` com `strict: true`.
 
 ## Editar conteúdo
 
-- Projetos, skills, experiência e links sociais: edite os arquivos em `src/data/`.
-- Paleta e tipografia: edite `tailwind.config.js`.
-- Layout de uma seção específica: edite o componente correspondente em `src/components/`.
+- Textos (PT, EN, ES): `src/i18n/content.ts`.
+- Links, stacks e imagens: `src/data/`.
+- Projetos, experiências e grupos de skills são unidos aos textos **pela posição na lista**: ao adicionar ou reordenar, altere `src/data/` e os três idiomas na mesma ordem.
+- Paleta e tipografia: `tailwind.config.js`.
