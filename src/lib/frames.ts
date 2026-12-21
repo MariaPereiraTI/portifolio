@@ -14,7 +14,11 @@ const loUrls = sorted(
   import.meta.glob<string>('../assets/frames-lo/*.webp', { eager: true, query: '?url', import: 'default' })
 );
 
-const wide = innerWidth * Math.min(devicePixelRatio || 1, 2) > 1500;
+/** Conexão lenta ou economia de dados: usa os quadros leves e não baixa o resto em segundo plano. */
+const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+const frugal = !!connection && (!!connection.saveData || /^(slow-2g|2g|3g)$/.test(connection.effectiveType ?? ''));
+
+const wide = innerWidth * Math.min(devicePixelRatio || 1, 2) > 1500 && !frugal;
 const urls = wide ? hiUrls : loUrls;
 
 export const FRAME_COUNT = urls.length;
@@ -70,15 +74,44 @@ async function decode(i: number) {
   }
 }
 
-/** Baixa e decodifica primeiro os quadros fixos; depois baixa o resto em segundo plano. */
+/** Posição inicial na animação, para carregar primeiro o que a pessoa vai ver (ex.: recarregou no meio da página). */
+function initialIndex() {
+  const range = document.documentElement.scrollHeight - innerHeight;
+  return range > 0 ? Math.round(Math.min(Math.max(scrollY / range, 0), 1) * (FRAME_COUNT - 1)) : 0;
+}
+
+/** Decodifica a lista em ordem, poucos por vez, para não disputar banda e CPU com o resto da página. */
+async function pool(list: number[], size: number) {
+  const queue = [...list];
+  await Promise.all(
+    Array.from({ length: size }, async () => {
+      for (let i = queue.shift(); i !== undefined; i = queue.shift()) await decode(i);
+    })
+  );
+}
+
+/** Primeiro o quadro visível e os vizinhos fixos; depois, só com folga, baixa o resto. */
 function start() {
   if (started) return;
   started = true;
   width = targetWidth();
+  center = initialIndex();
   const order = [...Array(FRAME_COUNT).keys()];
   const pinned = order.filter(isPinned);
-  Promise.all(pinned.map(decode)).then(async () => {
-    for (const i of order.filter((n) => !isPinned(n))) await blobOf(i).catch(() => {});
+  const byDistance = (a: number, b: number) => Math.abs(a - center) - Math.abs(b - center);
+  decode(center);
+  pool([...pinned].sort(byDistance), 4).then(() => {
+    if (frugal) return;
+    const rest = order.filter((n) => !isPinned(n)).sort(byDistance);
+    const idle = (cb: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(cb) : setTimeout(cb, 200));
+    const next = () => {
+      const i = rest.shift();
+      if (i === undefined) return;
+      blobOf(i)
+        .catch(() => {})
+        .then(() => idle(next));
+    };
+    idle(next);
   });
   let timer = 0;
   addEventListener('resize', () => {
@@ -89,7 +122,7 @@ function start() {
       width = next;
       bitmaps.forEach((b) => b.close());
       bitmaps.clear();
-      pinned.forEach(decode);
+      pool(pinned, 4);
       want(center, 0);
     }, 250);
   });
