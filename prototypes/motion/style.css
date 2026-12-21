@@ -1,0 +1,26 @@
+* { box-sizing: border-box; margin: 0; }
+body { background: #0c110d; color: #eef0e6; font-family: Archivo, sans-serif; }
+#scene { position: fixed; inset: 0; width: 100vw; height: 100dvh; display: block; }
+#track { height: 700vh; }
+a, button { color: inherit; font: inherit; }
+header { position: fixed; inset: 0 0 auto; z-index: 2; display: flex; justify-content: space-between; padding: 24px 5vw; font-size: 15px; }
+button { background: none; border: 0; cursor: pointer; }
+.intro { position: fixed; inset: auto 5vw 6vh; z-index: 1; display: flex; justify-content: space-between; gap: 16px; font-size: 17px; }
+.hint { color: #a8b89a; }
+.caption { position: fixed; left: 6vw; top: 50%; translate: 0 -50%; z-index: 1; max-width: 340px; opacity: 0; visibility: hidden; }
+.caption h2 { font-stretch: 62%; font-weight: 900; text-transform: uppercase; font-size: clamp(52px, 7vw, 108px); line-height: 0.9; }
+.caption p { margin-top: 16px; font-size: 18px; line-height: 1.5; }
+.caption .role { color: #d9f2b8; }
+.caption a { display: inline-block; margin-top: 24px; padding: 14px 22px; border: 1px solid; font-weight: 600; text-decoration: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 760px) {
+  .intro { flex-direction: column; }
+  .caption { top: auto; bottom: 4vh; translate: none; right: 6vw; max-width: none; }
+  .caption h2 { font-size: 48px; }
+  .caption p { margin-top: 8px; font-size: 16px; }
+  .caption a { margin-top: 12px; }
+}
+/* sem movimento ou sem WebGL: vira uma página comum */
+.still #scene, .still #track, .still .hint, .still #replay { display: none; }
+.still .sr { position: static; width: auto; height: auto; clip-path: none; margin: 96px 6vw 0; font-size: 48px; }
+.still .intro, .still .caption { position: static; translate: none; opacity: 1; visibility: visible; margin: 48px 6vw; }
