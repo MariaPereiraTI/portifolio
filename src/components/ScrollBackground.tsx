@@ -1,6 +1,9 @@
 import { useEffect, useRef } from 'react';
 import { FRAME_COUNT, nearestDecoded, onFrameDecoded, want } from '../lib/frames';
 
+const GRAIN =
+  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -0.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")";
+
 const DARKEN = 0.68; // escurecimento máximo, para o texto ler bem
 
 /**
@@ -54,7 +57,7 @@ export default function ScrollBackground() {
       drawnKey = key;
       ctx.imageSmoothingQuality = 'high'; // o padrão do canvas é 'low'
       ctx.globalAlpha = 1;
-      ctx.fillStyle = '#0b0f0d';
+      ctx.fillStyle = '#070d09';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       cover(from);
       if (to && to !== from) {
@@ -128,6 +131,16 @@ export default function ScrollBackground() {
     <div aria-hidden="true" className="fixed inset-0 z-0 pointer-events-none">
       <canvas ref={canvasRef} className="block w-full h-full" />
       <div ref={shadeRef} className="absolute inset-0 bg-ink opacity-0" />
+      {/* vinheta: escurece as bordas e deixa o centro (o rosto) respirar */}
+      <div
+        className="absolute inset-0"
+        style={{ background: 'radial-gradient(ellipse 85% 75% at 50% 42%, transparent 40%, rgba(4,10,3,0.72) 100%)' }}
+      />
+      {/* grão fixo de filme: une a ilustração ao resto da página; estático, sem custo de animação */}
+      <div
+        className="absolute inset-0 opacity-[0.14] mix-blend-overlay"
+        style={{ backgroundImage: GRAIN, backgroundSize: '180px 180px' }}
+      />
     </div>
   );
 }
