@@ -34,7 +34,7 @@ export default function HighlightCard({ highlight, featured }: HighlightCardProp
           )}
 
           {badge && (
-            <div className="inline-flex items-center gap-2.5 border border-paper/25 px-4 py-2.5 text-[13px] text-bone">
+            <div className="inline-flex items-center gap-2.5 border border-paper/45 bg-paper/[0.07] px-4 py-2.5 text-[13px] font-medium text-paper">
               <span className="h-1.5 w-1.5 shrink-0 bg-sage" aria-hidden="true" />
               {badge}
             </div>
