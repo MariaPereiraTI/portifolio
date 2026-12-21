@@ -52,6 +52,7 @@ interface Content {
     viewProjects: string;
     getInTouch: string;
     emailLabel: string;
+    photoAlt: string;
   };
   about: {
     title: string;
@@ -113,6 +114,7 @@ export const content: Record<Lang, Content> = {
       viewProjects: 'Ver projetos',
       getInTouch: 'Falar comigo',
       emailLabel: 'E-mail',
+      photoAlt: 'Foto de Maria Clara Pereira',
     },
     about: {
       title: 'Sobre mim',
@@ -253,6 +255,7 @@ export const content: Record<Lang, Content> = {
       viewProjects: 'View projects',
       getInTouch: 'Get in touch',
       emailLabel: 'Email',
+      photoAlt: 'Photo of Maria Clara Pereira',
     },
     about: {
       title: 'About me',
@@ -393,6 +396,7 @@ export const content: Record<Lang, Content> = {
       viewProjects: 'Ver proyectos',
       getInTouch: 'Hablemos',
       emailLabel: 'Correo',
+      photoAlt: 'Foto de Maria Clara Pereira',
     },
     about: {
       title: 'Sobre mí',

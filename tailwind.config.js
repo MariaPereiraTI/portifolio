@@ -25,15 +25,6 @@ export default {
       letterSpacing: {
         widest2: "0.3em",
       },
-      keyframes: {
-        "status-pulse": {
-          "0%, 100%": { opacity: "1" },
-          "50%": { opacity: "0.35" },
-        },
-      },
-      animation: {
-        "status-pulse": "status-pulse 2.4s ease-in-out infinite",
-      },
     },
   },
   plugins: [],

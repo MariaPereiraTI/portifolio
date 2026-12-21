@@ -21,7 +21,7 @@ export default function ProjectCard({ project, index, variant = 'secondary' }: P
         href={url}
         target="_blank"
         rel="noopener noreferrer"
-        className={`group no-underline text-inherit border-t border-forest/20 pt-9 pb-1 h-full ${focusRing} ${
+        className={`group no-underline text-inherit border-t border-paper/15 pt-9 pb-1 h-full ${focusRing} ${
           isFeatured
             ? 'grid gap-8 items-center max-md:grid-cols-1 md:grid-cols-[1fr_1.15fr] md:gap-14'
             : 'flex flex-col gap-6'
@@ -29,7 +29,7 @@ export default function ProjectCard({ project, index, variant = 'secondary' }: P
       >
         <div className={isFeatured ? 'md:order-2' : ''}>
           <div
-            className="relative overflow-hidden border border-ink/10 flex flex-col aspect-[4/3]"
+            className="relative overflow-hidden border border-paper/10 flex flex-col aspect-[4/3]"
             style={{ background: mockBg }}
           >
             <div className="flex gap-1.5 px-3 py-2.5 bg-black/20" aria-hidden="true">
@@ -60,21 +60,21 @@ export default function ProjectCard({ project, index, variant = 'secondary' }: P
 
         <div className={isFeatured ? 'md:order-1' : 'flex flex-col flex-1'}>
           <div className="flex items-center gap-3 mb-4">
-            <span className="text-xs font-bold text-olive" aria-hidden="true">{index}</span>
-            <span className={`inline-flex items-center gap-2 text-[11px] text-forest border border-forest/40 px-3 py-1 ${label}`}>
+            <span className="text-xs font-bold text-sage" aria-hidden="true">{index}</span>
+            <span className={`inline-flex items-center gap-2 text-[11px] text-sage border border-sage/40 px-3 py-1 ${label}`}>
               <span className="w-2 h-2 inline-block" style={{ background: tagBg }} aria-hidden="true" />
               {tag}
             </span>
           </div>
           <h3
-            className={`${headingCondensed} font-black mb-3 text-ink leading-tight ${
+            className={`${headingCondensed} font-black mb-3 text-paper leading-tight ${
               isFeatured ? 'text-[26px] md:text-[34px]' : 'text-[19px] md:text-[21px]'
             }`}
           >
             {title}
           </h3>
           <p
-            className={`text-ink/70 leading-[1.75] mb-5 ${
+            className={`text-bone/75 leading-[1.75] mb-5 ${
               isFeatured ? 'text-[15.5px] max-w-[440px]' : 'text-[14px]'
             }`}
           >
@@ -82,12 +82,12 @@ export default function ProjectCard({ project, index, variant = 'secondary' }: P
           </p>
           <div className={`flex flex-wrap gap-2 ${isFeatured ? 'mb-5' : 'mb-5 mt-auto'}`}>
             {stack.map((s) => (
-              <span key={s} className="text-[11.5px] font-semibold border border-ink/20 px-2.5 py-1">
+              <span key={s} className="text-[11.5px] font-semibold text-bone border border-paper/25 px-2.5 py-1">
                 {s}
               </span>
             ))}
           </div>
-          <span className="inline-flex items-center gap-1.5 font-bold text-[14px] text-forest transition-[gap,color] group-hover:gap-2.5 group-hover:text-ink">
+          <span className="inline-flex items-center gap-1.5 font-bold text-[14px] text-sage transition-[gap,color] group-hover:gap-2.5 group-hover:text-paper">
             {isRepo ? t.projects.viewRepo : t.projects.viewLive} <span aria-hidden="true">↗</span>
           </span>
         </div>

@@ -2,6 +2,7 @@ import { FiMail, FiLinkedin, FiGithub, FiTwitter } from 'react-icons/fi';
 import { socialLinks } from '../data/socialLinks';
 import Reveal from './Reveal';
 import BorderedColumn from './BorderedColumn';
+import VideoBackground from './VideoBackground';
 import { darkIconButton, focusRing } from '../lib/interaction';
 import { headingCondensed } from '../lib/typography';
 import { useContent } from '../i18n/content';
@@ -13,8 +14,9 @@ export default function Contact() {
 
   return (
     <section id="contato" className="relative z-10 px-[6vw] pt-6 pb-[90px]">
+      <VideoBackground />
       <BorderedColumn maxWidth={1100} dark>
-        <div className="bg-ink px-[6vw] py-20 text-center">
+        <div className="bg-ink/60 px-[6vw] py-20 text-center">
           <Reveal>
             <span className="text-xs font-bold uppercase tracking-[0.3em] text-sage/70 mb-6 inline-block">
               {t.contact.eyebrow}

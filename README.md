@@ -27,7 +27,9 @@ npm run preview
 ```
 src/
   components/     um componente por arquivo
-    Hero.tsx               navbar, perfil e bio
+    Hero.tsx               abertura: vídeo que toca ao abrir a página
+    VideoBackground.tsx    fundo de seção: o vídeo toca ao entrar na tela
+    Nav.tsx / Intro.tsx    navegação e bio
     About.tsx / HighlightCard.tsx
     Projects.tsx / ProjectCard.tsx
     Skills.tsx / SkillGroupRow.tsx
