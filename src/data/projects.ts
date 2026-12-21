@@ -6,6 +6,8 @@ import xiaoleeMobileImg from '../assets/xiaolee-mobile.webp';
 import chegaJuntoImg from '../assets/chegajunto.webp';
 import trackfund3Img from '../assets/trackfund3.webp';
 import chainplayImg from '../assets/chainplay.webp';
+import xiaoleeMobileVideo from '../assets/xiaolee-mobile.mp4';
+import xiaoleeMobilePoster from '../assets/xiaolee-mobile-poster.webp';
 import chaintaxImg from '../assets/chaintax.webp';
 
 export type ProjectStatic = Omit<Project, 'tag' | 'title' | 'desc'>;
@@ -43,6 +45,8 @@ export const projectsStatic: ProjectStatic[] = [
     mockBg: 'linear-gradient(135deg,#1D2B22,#617A55)',
     emoji: '📱',
     image: xiaoleeMobileImg,
+    featured: 'frontend',
+    video: { src: xiaoleeMobileVideo, poster: xiaoleeMobilePoster },
   },
   {
     tagBg: '#7C3AED',
@@ -67,6 +71,7 @@ export const projectsStatic: ProjectStatic[] = [
     mockBg: 'linear-gradient(135deg,#0B0F0C,#1F6B3E)',
     emoji: '🎵',
     image: trackfund3Img,
+    featured: 'backend',
   },
   {
     tagBg: '#84CC16',
@@ -75,6 +80,7 @@ export const projectsStatic: ProjectStatic[] = [
     mockBg: 'linear-gradient(135deg,#0B0F0C,#3F5F12)',
     emoji: '⚽',
     image: chainplayImg,
+    featured: 'frontend',
     isRepo: true,
   },
   {

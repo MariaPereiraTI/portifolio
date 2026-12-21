@@ -66,6 +66,9 @@ interface Content {
     subtitle: string;
     viewLive: string;
     viewRepo: string;
+    moreTitle: string;
+    roleLabel: string;
+    roles: { frontend: string; backend: string };
     items: ProjectText[];
   };
   skills: {
@@ -149,9 +152,12 @@ export const content: Record<Lang, Content> = {
     },
     projects: {
       title: 'Projetos',
-      subtitle: 'Alguns trabalhos de front-end que construí do zero, do design à implementação.',
+      subtitle: 'Front-end, back-end e Web3: o que construí e o que fiz em cada projeto.',
       viewLive: 'Ver ao vivo',
       viewRepo: 'Ver repositório',
+      moreTitle: 'Outros projetos',
+      roleLabel: 'Meu papel',
+      roles: { frontend: 'Front-end', backend: 'Back-end' },
       items: [
         {
           tag: 'App · IA & Web3',
@@ -290,9 +296,12 @@ export const content: Record<Lang, Content> = {
     },
     projects: {
       title: 'Projects',
-      subtitle: 'A few front-end projects I built from scratch, from design to implementation.',
+      subtitle: 'Front-end, back-end and Web3: what I built and what I did on each project.',
       viewLive: 'View live',
       viewRepo: 'View repository',
+      moreTitle: 'More projects',
+      roleLabel: 'My role',
+      roles: { frontend: 'Front-end', backend: 'Back-end' },
       items: [
         {
           tag: 'App · AI & Web3',
@@ -431,9 +440,12 @@ export const content: Record<Lang, Content> = {
     },
     projects: {
       title: 'Proyectos',
-      subtitle: 'Algunos trabajos de front-end que construí desde cero, del diseño a la implementación.',
+      subtitle: 'Front-end, back-end y Web3: lo que construí y mi rol en cada proyecto.',
       viewLive: 'Ver en vivo',
       viewRepo: 'Ver repositorio',
+      moreTitle: 'Otros proyectos',
+      roleLabel: 'Mi rol',
+      roles: { frontend: 'Front-end', backend: 'Back-end' },
       items: [
         {
           tag: 'App · IA & Web3',

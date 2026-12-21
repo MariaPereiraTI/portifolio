@@ -8,19 +8,6 @@
 
 html {
   scroll-behavior: smooth;
-  /* cada seção é uma parada; seções mais altas que a tela rolam livremente por dentro */
-  scroll-snap-type: y mandatory;
-}
-
-header#inicio,
-.snap-point,
-section[id] {
-  scroll-snap-align: start;
-  scroll-snap-stop: normal;
-}
-
-footer {
-  scroll-snap-align: end;
 }
 
 html, body {
@@ -65,7 +52,6 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-    scroll-snap-type: y proximity;
   }
   .reveal {
     opacity: 1;
