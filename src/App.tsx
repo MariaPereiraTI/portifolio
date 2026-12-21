@@ -8,6 +8,7 @@ import Experience from './components/Experience';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import SkipLink from './components/SkipLink';
+import ScrollProgress from './components/ScrollProgress';
 import { LanguageProvider } from './i18n/LanguageContext';
 
 export default function App() {
@@ -15,6 +16,7 @@ export default function App() {
     <LanguageProvider>
       <div className="font-heading bg-ink text-paper relative">
         <SkipLink />
+        <ScrollProgress />
         <ScrollBackground />
         <Hero />
         <main id="conteudo" tabIndex={-1} className="outline-none">

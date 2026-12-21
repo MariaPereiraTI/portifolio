@@ -2,6 +2,8 @@ import type { Project } from '../types';
 import { projectsStatic } from '../data/projects';
 import ProjectCard from './ProjectCard';
 import FeaturedProject from './FeaturedProject';
+import RevealGroup from './RevealGroup';
+import { step } from '../lib/stagger';
 import SectionHeading from './SectionHeading';
 import Section from './Section';
 import { useContent } from '../i18n/content';
@@ -22,11 +24,13 @@ export default function Projects() {
           ))}
         </div>
         <h3 className={`mt-20 mb-8 text-[12px] text-sage ${label}`}>{t.projects.moreTitle}</h3>
-        <div className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-          {rest.map((project) => (
-            <ProjectCard key={project.title} project={project} />
+        <RevealGroup className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          {rest.map((project, i) => (
+            <div key={project.title} className="reveal-item" style={step(i % 3)}>
+              <ProjectCard project={project} />
+            </div>
           ))}
-        </div>
+        </RevealGroup>
     </Section>
   );
 }

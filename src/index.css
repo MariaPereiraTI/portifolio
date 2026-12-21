@@ -35,6 +35,47 @@ body {
   transform: translateY(0);
 }
 
+
+/* Entrada em sequência (ver RevealGroup): um bloco por vez, uma só vez, com a curva forte do projeto. */
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+.reveal-group .reveal-item {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+.reveal-group.is-visible .reveal-item {
+  opacity: 1;
+  transform: none;
+}
+.reveal-group .clip-item {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1s var(--ease-in-out);
+}
+.reveal-group.is-visible .clip-item {
+  clip-path: inset(0);
+}
+.reveal-group .draw-line {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.1s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+.reveal-group.is-visible .draw-line {
+  transform: scaleX(1);
+}
+.reveal-group .mask-line > span {
+  display: block;
+  transform: translateY(105%);
+  transition: transform 0.9s var(--ease-out);
+}
+.reveal-group.is-visible .mask-line > span {
+  transform: none;
+}
+
 /* Faint editorial grid, used sparingly behind the hero/about sections. */
 .bg-grid-lines {
   background-image:
@@ -54,6 +95,24 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  /* movimento reduzido: sem deslocamento nem máscara; só um fade curto, sem atraso */
+  .reveal-group .reveal-item {
+    transform: none;
+    transition: opacity 0.2s ease;
+    transition-delay: 0ms;
+  }
+  .reveal-group .clip-item {
+    clip-path: none;
+    transition: none;
+  }
+  .reveal-group .draw-line {
+    transform: none;
+    transition: none;
+  }
+  .reveal-group .mask-line > span {
+    transform: none;
+    transition: none;
   }
   /* movimento reduzido: sem deslocamento, só um fade curto */
   .reveal {

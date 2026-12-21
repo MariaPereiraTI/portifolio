@@ -1,9 +1,14 @@
 import { FiMail, FiLinkedin, FiGithub, FiTwitter } from 'react-icons/fi';
 import { socialLinks } from '../data/socialLinks';
-import Reveal from './Reveal';
+import RevealGroup from './RevealGroup';
+import { step } from '../lib/stagger';
 import Section from './Section';
 import { darkIconButton, focusRing } from '../lib/interaction';
 import { useContent } from '../i18n/content';
+
+/** sublinhado que se desenha da esquerda para a direita ao passar o mouse */
+const linkDraw =
+  'bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-[position:0_100%] bg-no-repeat pb-2 transition-[background-size] duration-500 ease-out-strong hover:bg-[length:100%_1px]';
 
 const ghostLink = `inline-flex items-center justify-center gap-2 px-7 py-4 font-medium text-sm no-underline ${darkIconButton}`;
 
@@ -12,14 +17,18 @@ export default function Contact() {
 
   return (
     <Section id="contato">
-      <Reveal>
+      <RevealGroup>
         <h2 className="heading-condensed m-0 mb-8 max-w-[9em] text-display text-paper">
-          {t.contact.title}
+          <span className="mask-line block overflow-hidden pb-[0.14em] -mb-[0.14em]">
+            <span>{t.contact.title}</span>
+          </span>
         </h2>
-        <p className="m-0 mb-12 max-w-[30em] text-lead text-bone/70">{t.contact.subtitle}</p>
+        <p style={step(2)} className="reveal-item m-0 mb-12 max-w-[30em] text-lead text-bone/70">
+          {t.contact.subtitle}
+        </p>
         <a
           href={`mailto:${socialLinks.email}`}
-          className={`group inline-flex items-center gap-3 break-all text-[clamp(17px,2vw,26px)] font-bold text-paper no-underline decoration-sage underline-offset-[10px] hover:underline ${focusRing}`}
+          className={`group inline-flex items-center gap-3 break-all text-[clamp(17px,2vw,26px)] font-bold text-paper no-underline ${linkDraw} ${focusRing}`}
         >
           <FiMail aria-hidden="true" className="shrink-0" />
           <span>{socialLinks.email}</span>
@@ -38,7 +47,7 @@ export default function Contact() {
             <span>X</span>
           </a>
         </div>
-      </Reveal>
+      </RevealGroup>
     </Section>
   );
 }

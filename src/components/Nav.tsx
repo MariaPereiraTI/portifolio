@@ -4,6 +4,9 @@ import { focusRing } from '../lib/interaction';
 import { useContent } from '../i18n/content';
 
 const link = `no-underline text-paper hover:text-sage transition-colors duration-200 ${focusRing}`;
+/** sublinhado que se desenha ao passar o mouse, só nos links do topo */
+const draw =
+  'bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-[position:0_100%] bg-no-repeat transition-[background-size,color] duration-300 ease-out-strong hover:bg-[length:100%_1px]';
 
 export default function Nav() {
   const t = useContent();
@@ -31,7 +34,7 @@ export default function Nav() {
         </a>
         <div className="flex items-center gap-3 md:gap-7">
           {links.map((l) => (
-            <a key={l.href} href={l.href} className={`hidden md:inline ${link}`}>
+            <a key={l.href} href={l.href} className={`hidden md:inline ${link} ${draw}`}>
               {l.label}
             </a>
           ))}

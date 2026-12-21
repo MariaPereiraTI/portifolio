@@ -1,5 +1,6 @@
 import type { Project } from '../types';
-import Reveal from './Reveal';
+import RevealGroup from './RevealGroup';
+import { step } from '../lib/stagger';
 import { focusRing } from '../lib/interaction';
 import { label, headingCondensed } from '../lib/typography';
 import { useContent } from '../i18n/content';
@@ -15,9 +16,9 @@ export default function FeaturedProject({ project, flip = false }: FeaturedProje
   const { tag, tagBg, title, desc, stack, url, mockBg, emoji, image, isRepo, featured } = project;
 
   return (
-    <Reveal>
-      <div className="grid items-center gap-8 border-t border-paper/15 pt-9 md:grid-cols-2 md:gap-14">
-        <div className={flip ? 'md:order-2' : ''}>
+    <RevealGroup className="relative grid items-center gap-8 pt-9 md:grid-cols-2 md:gap-14">
+      <div className="draw-line absolute inset-x-0 top-0 h-px bg-paper/15" />
+        <div className={`clip-item ${flip ? 'md:order-2' : ''}`}>
           <a
             href={url}
             target="_blank"
@@ -41,7 +42,7 @@ export default function FeaturedProject({ project, flip = false }: FeaturedProje
         </div>
 
         <div className={flip ? 'md:order-1' : ''}>
-          <div className="mb-4 flex flex-wrap items-center gap-3">
+          <div style={step(1)} className="reveal-item mb-4 flex flex-wrap items-center gap-3">
             <span className={`inline-flex items-center gap-2 border border-sage/40 px-3 py-1 text-[12px] text-sage ${label}`}>
               <span className="inline-block h-2 w-2" style={{ background: tagBg }} aria-hidden="true" />
               {tag}
@@ -52,9 +53,9 @@ export default function FeaturedProject({ project, flip = false }: FeaturedProje
               </span>
             )}
           </div>
-          <h3 className={`${headingCondensed} mb-3 text-[32px] leading-[1.05] text-paper md:text-[44px]`}>{title}</h3>
-          <p className="mb-5 max-w-[460px] text-[15.5px] leading-[1.75] text-bone/75">{desc}</p>
-          <div className="mb-6 flex flex-wrap gap-2">
+          <h3 style={step(2)} className={`${headingCondensed} reveal-item mb-3 text-[32px] leading-[1.05] text-paper md:text-[44px]`}>{title}</h3>
+          <p style={step(3)} className="reveal-item mb-5 max-w-[460px] text-[15.5px] leading-[1.75] text-bone/75">{desc}</p>
+          <div style={step(4)} className="reveal-item mb-6 flex flex-wrap gap-2">
             {stack.map((s) => (
               <span key={s} className="border border-paper/25 px-2.5 py-1 text-[11.5px] font-semibold text-bone">
                 {s}
@@ -70,7 +71,6 @@ export default function FeaturedProject({ project, flip = false }: FeaturedProje
             {isRepo ? t.projects.viewRepo : t.projects.viewLive} <span aria-hidden="true">↗</span>
           </a>
         </div>
-      </div>
-    </Reveal>
+    </RevealGroup>
   );
 }
