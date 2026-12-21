@@ -5,7 +5,7 @@ import { label } from '../lib/typography';
 
 export default function Footer() {
   return (
-    <div className="relative z-10 bg-ink pb-12 pt-1">
+    <div className="relative z-10 bg-ink/60 pb-12 pt-1">
     <footer className="max-w-[1100px] mx-auto flex items-center justify-between flex-wrap gap-4 px-[6vw] pt-7 border-t border-paper/15">
       <div className={`text-xs text-bone/65 ${label}`}>&copy; 2026 Maria Clara Pereira</div>
       <div className="flex items-center gap-5 text-bone/60">

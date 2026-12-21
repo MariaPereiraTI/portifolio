@@ -1,0 +1,120 @@
+/**
+ * Sequência de quadros do fundo. Os arquivos são baixados uma vez; só alguns quadros
+ * ficam decodificados na memória: os fixos (1 a cada 3) e os próximos do ponto atual.
+ */
+const sorted = (files: Record<string, string>) =>
+  Object.entries(files)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([, url]) => url);
+
+const hiUrls = sorted(
+  import.meta.glob<string>('../assets/frames/*.webp', { eager: true, query: '?url', import: 'default' })
+);
+const loUrls = sorted(
+  import.meta.glob<string>('../assets/frames-lo/*.webp', { eager: true, query: '?url', import: 'default' })
+);
+
+const wide = innerWidth * Math.min(devicePixelRatio || 1, 2) > 1500;
+const urls = wide ? hiUrls : loUrls;
+
+export const FRAME_COUNT = urls.length;
+
+const WINDOW_CACHE = 36; // quadros decodificados além dos fixos
+const isPinned = (i: number) => i % 3 === 0 || i === FRAME_COUNT - 1;
+
+const blobs = new Map<number, Promise<Blob>>();
+const bitmaps = new Map<number, ImageBitmap>();
+const decoding = new Set<number>();
+const listeners = new Set<() => void>();
+let width = 0;
+let center = 0;
+let started = false;
+
+const targetWidth = () => Math.min(Math.ceil(innerWidth * Math.min(devicePixelRatio || 1, 1.25)), 1440);
+
+function blobOf(i: number) {
+  let blob = blobs.get(i);
+  if (!blob) {
+    blob = fetch(urls[i]).then((r) => r.blob());
+    blobs.set(i, blob);
+  }
+  return blob;
+}
+
+function evict() {
+  const loose = [...bitmaps.keys()].filter((i) => !isPinned(i));
+  if (loose.length <= WINDOW_CACHE) return;
+  loose
+    .sort((a, b) => Math.abs(b - center) - Math.abs(a - center))
+    .slice(0, loose.length - WINDOW_CACHE)
+    .forEach((i) => {
+      bitmaps.get(i)?.close();
+      bitmaps.delete(i);
+    });
+}
+
+async function decode(i: number) {
+  if (i < 0 || i >= FRAME_COUNT || bitmaps.has(i) || decoding.has(i)) return;
+  decoding.add(i);
+  const forWidth = width;
+  try {
+    const bitmap = await createImageBitmap(await blobOf(i), { resizeWidth: forWidth, resizeQuality: 'high' });
+    if (forWidth !== width) return bitmap.close();
+    bitmaps.set(i, bitmap);
+    evict();
+    listeners.forEach((l) => l());
+  } catch {
+    blobs.delete(i); // tenta de novo na próxima vez que o quadro for pedido
+  } finally {
+    decoding.delete(i);
+  }
+}
+
+/** Baixa e decodifica primeiro os quadros fixos; depois baixa o resto em segundo plano. */
+function start() {
+  if (started) return;
+  started = true;
+  width = targetWidth();
+  const order = [...Array(FRAME_COUNT).keys()];
+  const pinned = order.filter(isPinned);
+  Promise.all(pinned.map(decode)).then(async () => {
+    for (const i of order.filter((n) => !isPinned(n))) await blobOf(i).catch(() => {});
+  });
+  let timer = 0;
+  addEventListener('resize', () => {
+    clearTimeout(timer);
+    timer = window.setTimeout(() => {
+      const next = targetWidth();
+      if (Math.abs(next - width) / width < 0.3) return;
+      width = next;
+      bitmaps.forEach((b) => b.close());
+      bitmaps.clear();
+      pinned.forEach(decode);
+      want(center, 0);
+    }, 250);
+  });
+}
+
+/** Pede os quadros ao redor de `index`, com mais alcance na direção do movimento. */
+export function want(index: number, direction: number) {
+  start();
+  center = index;
+  for (let k = 0; k <= 18; k++) {
+    decode(index + direction * k);
+    if (k <= 6) decode(index - direction * k);
+    if (direction === 0) decode(index + k);
+  }
+}
+
+/** Quadro decodificado mais próximo de `index`, para a tela nunca ficar em branco. */
+export function nearestDecoded(index: number) {
+  for (let d = 0; d < FRAME_COUNT; d++) {
+    const hit = bitmaps.get(index - d) ?? bitmaps.get(index + d);
+    if (hit) return hit;
+  }
+}
+
+export function onFrameDecoded(listener: () => void) {
+  listeners.add(listener);
+  return () => void listeners.delete(listener);
+}

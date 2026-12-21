@@ -15,7 +15,7 @@ export default function Intro() {
   ];
 
   return (
-    <div className="relative z-10 bg-ink text-paper px-[5vw] py-24">
+    <div className="relative z-10 text-paper px-[5vw] py-24">
       <div className="grid gap-12 md:grid-cols-[1.6fr_1fr] md:gap-20">
         <p className="m-0 max-w-[30em] text-[clamp(20px,2.2vw,30px)] leading-[1.5]">
           {t.hero.bioBefore}

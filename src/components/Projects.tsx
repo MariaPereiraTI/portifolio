@@ -3,7 +3,6 @@ import { projectsStatic } from '../data/projects';
 import ProjectCard from './ProjectCard';
 import SectionHeading from './SectionHeading';
 import BorderedColumn from './BorderedColumn';
-import VideoBackground from './VideoBackground';
 import { useContent } from '../i18n/content';
 
 export default function Projects() {
@@ -13,7 +12,6 @@ export default function Projects() {
 
   return (
     <section id="projetos" className="relative z-10 px-[6vw] pt-6 pb-[100px]">
-      <VideoBackground />
       <BorderedColumn maxWidth={1100} dark className="px-8 md:px-10 py-9">
         <SectionHeading title={t.projects.title} subtitle={t.projects.subtitle} light />
         <div className="flex flex-col gap-12">

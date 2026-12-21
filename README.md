@@ -27,8 +27,8 @@ npm run preview
 ```
 src/
   components/     um componente por arquivo
-    Hero.tsx               abertura: vídeo que toca ao abrir a página
-    VideoBackground.tsx    fundo de seção: o vídeo toca ao entrar na tela
+    Hero.tsx               abertura: uma tela com o menu
+    ScrollBackground.tsx   fundo fixo: a animação da espada avança com a rolagem
     Nav.tsx / Intro.tsx    navegação e bio
     About.tsx / HighlightCard.tsx
     Projects.tsx / ProjectCard.tsx
@@ -36,7 +36,7 @@ src/
     Experience.tsx / ExperienceItem.tsx
     Contact.tsx / Footer.tsx
     SectionHeading.tsx, BorderedColumn.tsx, SectionDivider.tsx,
-    GridMark.tsx, BackgroundGeometry.tsx, Reveal.tsx, LanguageSwitcher.tsx
+    GridMark.tsx, Reveal.tsx, LanguageSwitcher.tsx
   data/           dados sem tradução (links, stacks, imagens)
   i18n/           textos em PT, EN e ES (content.ts) e contexto de idioma
   hooks/, lib/    animação de entrada e classes compartilhadas

@@ -1,4 +1,4 @@
-import BackgroundGeometry from './components/BackgroundGeometry';
+import ScrollBackground from './components/ScrollBackground';
 import Hero from './components/Hero';
 import Intro from './components/Intro';
 import About from './components/About';
@@ -13,8 +13,8 @@ import { LanguageProvider } from './i18n/LanguageContext';
 export default function App() {
   return (
     <LanguageProvider>
-      <div className="font-heading bg-paper text-ink relative">
-        <BackgroundGeometry />
+      <div className="font-heading bg-ink text-paper relative">
+        <ScrollBackground />
         <Hero />
         <Intro />
         <About />
