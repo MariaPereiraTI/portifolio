@@ -7,6 +7,6 @@
  *   62.5% width via its variable-font axis. Add alongside `font-bold`
  *   or `font-black` on any h1–h3.
  */
-export const label = 'font-medium uppercase tracking-[0.14em] tabular-nums';
+export const label = 'font-medium tracking-[0.02em] tabular-nums';
 
 export const headingCondensed = 'heading-condensed';

@@ -11,4 +11,4 @@ export const focusRing =
 
 export const darkHoverText = `text-sage hover:text-paper transition-colors duration-200 ${focusRing}`;
 
-export const darkIconButton = `border border-forest text-sage hover:text-paper hover:border-sage hover:bg-night transition-colors duration-200 ${focusRing}`;
+export const darkIconButton = `border border-forest text-sage hover:text-paper hover:border-sage hover:bg-night transition-[color,border-color,background-color,transform] duration-200 ease-out-strong active:scale-[0.97] ${focusRing}`;

@@ -15,20 +15,20 @@ html, body {
 }
 
 body {
-  background: #0b0f0d;
+  background: #070d09;
 }
 
 ::selection {
-  background: #354F3A;
-  color: #F4F2E8;
+  background: #27392c;
+  color: #eeede3;
 }
 
 /* Entrance reveal used by <Reveal>. Starts hidden only once JS confirms it
    can animate in — see useInView — so content is never stuck invisible. */
 .reveal {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+  transform: translateY(14px);
+  transition: opacity 0.7s cubic-bezier(0.23, 1, 0.32, 1), transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
 }
 .reveal.is-visible {
   opacity: 1;
@@ -43,20 +43,22 @@ body {
   background-size: 64px 64px;
 }
 
-/* The Hero's condensed-title treatment (Archivo's width axis), reused for
-   every major heading on the page so titles share one typographic voice. */
+/* Títulos: serifada de display em peso único, em caixa normal. Contraste com o corpo
+   em Geist; sem negrito sintético, sem caixa alta. */
 .heading-condensed {
-  font-stretch: 62.5%;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+  /* movimento reduzido: sem deslocamento, só um fade curto */
   .reveal {
-    opacity: 1;
     transform: none;
-    transition: none;
+    transition: opacity 0.2s ease;
   }
   * {
     animation-duration: 0.01ms !important;

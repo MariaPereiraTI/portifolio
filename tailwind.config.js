@@ -1,16 +1,18 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  // hover só em dispositivos com mouse: no toque não fica "preso"
+  future: { hoverOnlyWhenSupported: true },
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
     extend: {
       colors: {
-        ink: "#101510",
-        night: "#1D2B22",
-        forest: "#354F3A",
-        olive: "#617A55",
-        sage: "#A8B89A",
-        bone: "#E8E8DC",
-        paper: "#F4F2E8",
+        ink: "#070d09",
+        night: "#101b14",
+        forest: "#27392c",
+        olive: "#58694f",
+        sage: "#a4ad9b",
+        bone: "#dedfd3",
+        paper: "#eeede3",
         clay: "#55483A",
         primary: {
           light: "#A8B89A",
@@ -20,7 +22,17 @@ export default {
         },
       },
       fontFamily: {
-        heading: ["Archivo", "sans-serif"],
+        heading: ["Geist", "system-ui", "sans-serif"],
+        display: ["Instrument Serif", "Georgia", "serif"],
+      },
+      fontSize: {
+        display: ['clamp(40px, 7vw, 100px)', { lineHeight: '0.95', letterSpacing: '-0.015em' }],
+        title: ['clamp(34px, 5.2vw, 72px)', { lineHeight: '1', letterSpacing: '-0.01em' }],
+        lead: ['clamp(18px, 1.6vw, 23px)', { lineHeight: '1.5' }],
+      },
+      transitionTimingFunction: {
+        'out-strong': 'cubic-bezier(0.23, 1, 0.32, 1)',
+        'in-out-strong': 'cubic-bezier(0.77, 0, 0.175, 1)',
       },
       letterSpacing: {
         widest2: "0.3em",
