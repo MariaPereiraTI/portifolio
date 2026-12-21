@@ -1,5 +1,4 @@
 import type { Project } from '../types';
-import Reveal from './Reveal';
 import { focusRing } from '../lib/interaction';
 import { label, headingCondensed } from '../lib/typography';
 import { useContent } from '../i18n/content';
@@ -15,8 +14,7 @@ export default function ProjectCard({ project, variant = 'secondary' }: ProjectC
   const isFeatured = variant === 'featured';
 
   return (
-    <Reveal>
-      <a
+          <a
         href={url}
         target="_blank"
         rel="noopener noreferrer"
@@ -90,6 +88,5 @@ export default function ProjectCard({ project, variant = 'secondary' }: ProjectC
           </span>
         </div>
       </a>
-    </Reveal>
-  );
+      );
 }

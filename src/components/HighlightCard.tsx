@@ -1,5 +1,4 @@
 import type { AboutHighlight } from '../types';
-import Reveal from './Reveal';
 import { label, headingCondensed } from '../lib/typography';
 
 interface HighlightCardProps {
@@ -11,8 +10,7 @@ export default function HighlightCard({ highlight, featured }: HighlightCardProp
   const { tag, title, desc, stats, badge } = highlight;
 
   return (
-    <Reveal>
-      <div className="grid gap-5 border-t border-paper/15 py-10 md:grid-cols-[240px_1fr] md:gap-16">
+          <div className="grid gap-5 border-t border-paper/15 py-10 md:grid-cols-[240px_1fr] md:gap-16">
         <div className={`pt-1 text-[11px] text-sage ${label}`}>{tag}</div>
         <div>
           <h3
@@ -43,6 +41,5 @@ export default function HighlightCard({ highlight, featured }: HighlightCardProp
           )}
         </div>
       </div>
-    </Reveal>
-  );
+      );
 }

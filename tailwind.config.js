@@ -34,6 +34,22 @@ export default {
         'out-strong': 'cubic-bezier(0.23, 1, 0.32, 1)',
         'in-out-strong': 'cubic-bezier(0.77, 0, 0.175, 1)',
       },
+      keyframes: {
+        // menu de idioma: nasce do botão, rápido
+        pop: {
+          from: { opacity: '0', transform: 'scale(0.96) translateY(-4px)' },
+          to: { opacity: '1', transform: 'none' },
+        },
+        // única entrada orquestrada da página: o nome na abertura
+        rise: {
+          from: { opacity: '0', transform: 'translateY(16px)' },
+          to: { opacity: '1', transform: 'none' },
+        },
+      },
+      animation: {
+        pop: 'pop 150ms cubic-bezier(0.23, 1, 0.32, 1)',
+        rise: 'rise 900ms cubic-bezier(0.23, 1, 0.32, 1) both',
+      },
       letterSpacing: {
         widest2: "0.3em",
       },

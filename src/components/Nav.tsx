@@ -34,14 +34,14 @@ export default function Nav() {
             aria-expanded={open}
             aria-controls="hero-mobile-menu"
             aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
-            className={`md:hidden h-11 px-2 text-paper ${focusRing}`}
+            className={`md:hidden h-11 px-2 text-paper transition-transform duration-150 ease-out-strong active:scale-[0.97] ${focusRing}`}
           >
             Menu
           </button>
           <LanguageSwitcher />
           <a
             href="#contato"
-            className={`inline-flex items-center h-11 px-4 bg-paper text-ink font-semibold no-underline transition-transform duration-150 active:scale-[0.97] ${focusRing}`}
+            className={`inline-flex items-center h-11 px-4 bg-paper text-ink font-semibold no-underline transition-transform duration-150 ease-out-strong active:scale-[0.97] ${focusRing}`}
           >
             {t.nav.contact}
           </a>
@@ -49,7 +49,9 @@ export default function Nav() {
       </div>
       <div
         id="hero-mobile-menu"
-        className={`md:hidden flex flex-col bg-ink px-[5vw] ${open ? 'visible' : 'hidden'}`}
+        className={`md:hidden flex flex-col bg-ink px-[5vw] transition-[opacity,transform,visibility] duration-200 ease-out-strong ${
+          open ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-1 opacity-0'
+        }`}
       >
         {links.map((l) => (
           <a
