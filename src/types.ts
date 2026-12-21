@@ -25,8 +25,6 @@ export interface Project {
   isRepo?: boolean;
   /** shown in the featured block, with the role played on it */
   featured?: 'frontend' | 'backend';
-  /** looping clip shown instead of the image (featured only) */
-  video?: { src: string; poster: string };
 }
 
 export interface SkillGroup {

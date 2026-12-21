@@ -6,11 +6,10 @@ import { useContent } from '../i18n/content';
 
 interface ProjectCardProps {
   project: Project;
-  index: string;
   variant?: 'featured' | 'secondary';
 }
 
-export default function ProjectCard({ project, index, variant = 'secondary' }: ProjectCardProps) {
+export default function ProjectCard({ project, variant = 'secondary' }: ProjectCardProps) {
   const t = useContent();
   const { tag, tagBg, title, desc, stack, url, mockBg, emoji, image, isRepo } = project;
   const isFeatured = variant === 'featured';
@@ -42,7 +41,7 @@ export default function ProjectCard({ project, index, variant = 'secondary' }: P
                 <img
                   src={image}
                   alt={title}
-                  className="w-full h-full object-cover object-top block transition-transform duration-500 group-hover:scale-[1.05]"
+                  className="w-full h-full object-cover object-top block transition-[transform,filter] duration-500 ease-out-strong saturate-[0.8] group-hover:scale-[1.04] group-hover:saturate-100"
                 />
               ) : (
                 <div
@@ -60,14 +59,13 @@ export default function ProjectCard({ project, index, variant = 'secondary' }: P
 
         <div className={isFeatured ? 'md:order-1' : 'flex flex-col flex-1'}>
           <div className="flex items-center gap-3 mb-4">
-            <span className="text-xs font-bold text-sage" aria-hidden="true">{index}</span>
-            <span className={`inline-flex items-center gap-2 text-[11px] text-sage border border-sage/40 px-3 py-1 ${label}`}>
+            <span className={`inline-flex items-center gap-2 text-[12px] text-sage border border-sage/40 px-3 py-1 ${label}`}>
               <span className="w-2 h-2 inline-block" style={{ background: tagBg }} aria-hidden="true" />
               {tag}
             </span>
           </div>
           <h3
-            className={`${headingCondensed} font-black mb-3 text-paper leading-tight ${
+            className={`${headingCondensed} mb-3 text-paper leading-tight ${
               isFeatured ? 'text-[26px] md:text-[34px]' : 'text-[19px] md:text-[21px]'
             }`}
           >

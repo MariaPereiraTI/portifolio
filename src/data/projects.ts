@@ -6,8 +6,6 @@ import xiaoleeMobileImg from '../assets/xiaolee-mobile.webp';
 import chegaJuntoImg from '../assets/chegajunto.webp';
 import trackfund3Img from '../assets/trackfund3.webp';
 import chainplayImg from '../assets/chainplay.webp';
-import xiaoleeMobileVideo from '../assets/xiaolee-mobile.mp4';
-import xiaoleeMobilePoster from '../assets/xiaolee-mobile-poster.webp';
 import chaintaxImg from '../assets/chaintax.webp';
 
 export type ProjectStatic = Omit<Project, 'tag' | 'title' | 'desc'>;
@@ -46,7 +44,6 @@ export const projectsStatic: ProjectStatic[] = [
     emoji: '📱',
     image: xiaoleeMobileImg,
     featured: 'frontend',
-    video: { src: xiaoleeMobileVideo, poster: xiaoleeMobilePoster },
   },
   {
     tagBg: '#7C3AED',
