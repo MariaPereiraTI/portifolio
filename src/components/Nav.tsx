@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import LanguageSwitcher from './LanguageSwitcher';
 import { focusRing } from '../lib/interaction';
 import { useContent } from '../i18n/content';
@@ -8,6 +8,13 @@ const link = `no-underline text-paper hover:text-sage transition-colors duration
 export default function Nav() {
   const t = useContent();
   const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    addEventListener('keydown', onKey);
+    return () => removeEventListener('keydown', onKey);
+  }, [open]);
 
   const links = [
     { href: '#sobre', label: t.nav.about },

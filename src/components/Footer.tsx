@@ -7,15 +7,15 @@ export default function Footer() {
   return (
     <div className="relative z-10 bg-ink/60 pb-12 pt-1">
     <footer className="max-w-[1100px] mx-auto flex items-center justify-between flex-wrap gap-4 px-[6vw] pt-7 border-t border-paper/15">
-      <div className={`text-xs text-bone/65 ${label}`}>&copy; 2026 Maria Clara Pereira</div>
-      <div className="flex items-center gap-5 text-bone/60">
-        <a href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className={`hover:text-paper transition-colors ${focusRing}`}>
+      <div className={`text-xs text-bone/75 ${label}`}>&copy; 2026 Maria Clara Pereira</div>
+      <div className="flex items-center gap-5 text-bone/75">
+        <a href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className={`-m-2.5 p-2.5 hover:text-paper transition-colors ${focusRing}`}>
           <FiLinkedin size={16} />
         </a>
-        <a href={socialLinks.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className={`hover:text-paper transition-colors ${focusRing}`}>
+        <a href={socialLinks.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className={`-m-2.5 p-2.5 hover:text-paper transition-colors ${focusRing}`}>
           <FiGithub size={16} />
         </a>
-        <a href={socialLinks.x} target="_blank" rel="noopener noreferrer" aria-label="X" className={`hover:text-paper transition-colors ${focusRing}`}>
+        <a href={socialLinks.x} target="_blank" rel="noopener noreferrer" aria-label="X" className={`-m-2.5 p-2.5 hover:text-paper transition-colors ${focusRing}`}>
           <FiTwitter size={16} />
         </a>
       </div>

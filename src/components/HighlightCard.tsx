@@ -11,7 +11,7 @@ export default function HighlightCard({ highlight, featured }: HighlightCardProp
 
   return (
           <div className="grid gap-5 border-t border-paper/15 py-10 md:grid-cols-[240px_1fr] md:gap-16">
-        <div className={`pt-1 text-[11px] text-sage ${label}`}>{tag}</div>
+        <div className={`pt-1 text-[12px] text-sage ${label}`}>{tag}</div>
         <div>
           <h3
             className={`${headingCondensed} mb-4 leading-[1.05] text-paper ${
@@ -27,7 +27,7 @@ export default function HighlightCard({ highlight, featured }: HighlightCardProp
               {stats.map((stat) => (
                 <div key={stat.label}>
                   <div className="mb-1.5 text-3xl font-black leading-none text-paper">{stat.value}</div>
-                  <div className={`max-w-[140px] text-[12px] text-bone/65 ${label}`}>{stat.label}</div>
+                  <div className={`max-w-[140px] text-[12px] text-bone/75 ${label}`}>{stat.label}</div>
                 </div>
               ))}
             </div>

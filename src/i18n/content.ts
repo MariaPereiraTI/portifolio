@@ -40,6 +40,7 @@ interface Content {
     contact: string;
     openMenu: string;
     closeMenu: string;
+    skip: string;
   };
   hero: {
     role: string;
@@ -103,6 +104,7 @@ export const content: Record<Lang, Content> = {
       contact: 'Contato',
       openMenu: 'Abrir menu',
       closeMenu: 'Fechar menu',
+      skip: 'Ir para o conteúdo',
     },
     hero: {
       role: 'Engenheira de Software · Dev Front-end',
@@ -247,6 +249,7 @@ export const content: Record<Lang, Content> = {
       contact: 'Contact',
       openMenu: 'Open menu',
       closeMenu: 'Close menu',
+      skip: 'Skip to content',
     },
     hero: {
       role: 'Software Engineer · Front-end Dev',
@@ -391,6 +394,7 @@ export const content: Record<Lang, Content> = {
       contact: 'Contacto',
       openMenu: 'Abrir menú',
       closeMenu: 'Cerrar menú',
+      skip: 'Ir al contenido',
     },
     hero: {
       role: 'Ingeniera de Software · Dev Front-end',

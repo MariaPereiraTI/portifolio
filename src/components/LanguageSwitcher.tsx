@@ -92,7 +92,7 @@ export default function LanguageSwitcher() {
                     />
                     {l.label}
                   </span>
-                  <span className="text-[11px] text-sage/60 tabular-nums" aria-hidden="true">{l.code}</span>
+                  <span className="text-[12px] text-sage/85 tabular-nums" aria-hidden="true">{l.code}</span>
                 </button>
               </li>
             );

@@ -14,7 +14,7 @@ export default function ExperienceItem({ item }: ExperienceItemProps) {
           <h3 className={`${headingCondensed} m-0 mb-2 text-[28px] leading-[1.05] text-paper md:text-[36px]`}>
             {role}
           </h3>
-          <p className={`m-0 text-[12px] text-bone/60 ${label}`}>{company}</p>
+          <p className={`m-0 text-[12px] text-bone/75 ${label}`}>{company}</p>
         </div>
         <p className="m-0 max-w-[520px] text-[15.5px] leading-[1.75] text-bone/75">{desc}</p>
       </div>
