@@ -1,0 +1,96 @@
+:root {
+  --ink: #0c110d;
+  --forest: #2c4432;
+  --olive: #617a55;
+  --sage: #a8b89a;
+  --paper: #eef0e6;
+  --edge: #d9f2b8; /* brilho da lâmina: usado só no corte */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+* { box-sizing: border-box; margin: 0; }
+body { font-family: Archivo, sans-serif; background: var(--ink); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 2px solid var(--olive); outline-offset: 3px; }
+
+.hero { position: relative; height: 100dvh; min-height: 620px; overflow: hidden; }
+h1 { font-stretch: 62%; font-weight: 900; text-transform: uppercase; line-height: 0.86; letter-spacing: -0.005em; }
+p { font-size: 18px; line-height: 1.5; }
+
+.nav { position: absolute; inset: 0 0 auto; z-index: 3; display: flex; justify-content: space-between; padding: 24px 5vw; font-size: 15px; }
+.nav-links { display: flex; gap: 28px; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.btn { padding: 14px 22px; border: 1px solid currentColor; font-size: 15px; font-weight: 600; transition: transform 160ms var(--ease-out); }
+.btn:active { transform: scale(0.97); }
+
+.blade { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.blade canvas { display: block; }
+.blade-fallback { position: absolute; left: -10%; top: 50%; width: 120%; height: 2px; background: var(--edge); rotate: -30deg; }
+
+/* 1. Golpe */
+.golpe { background: var(--ink); color: var(--paper); }
+.golpe-photo { position: absolute; inset: 0 0 0 auto; width: 54%; clip-path: polygon(46% 0, 100% 0, 100% 100%, 0 100%); animation: open 800ms var(--ease-in-out) 260ms both; }
+.golpe-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
+@keyframes open { from { clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%); } }
+.golpe-text { position: absolute; left: 5vw; bottom: 12vh; z-index: 3; }
+.golpe h1 { font-size: clamp(72px, 13vw, 210px); animation: rise 700ms var(--ease-out) 420ms both; }
+.golpe p { color: var(--sage); margin-top: 20px; animation: fade 500ms ease 620ms both; }
+.golpe .actions { animation: fade 500ms ease 700ms both; }
+.golpe .btn-solid { background: var(--paper); border-color: var(--paper); color: var(--ink); }
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } }
+@keyframes fade { from { opacity: 0; } }
+
+/* 2. Repouso */
+.repouso { background: var(--paper); color: var(--ink); }
+.repouso::before { content: ''; position: absolute; inset: 0 0 0 auto; width: 36%; background: var(--forest); }
+.repouso-text { position: absolute; left: 7vw; top: 50%; translate: 0 -50%; z-index: 3; max-width: 560px; }
+.repouso-text img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; margin-bottom: 28px; }
+.repouso h1 { font-size: clamp(64px, 9vw, 148px); }
+.repouso p { margin-top: 24px; max-width: 34ch; }
+.repouso .btn-solid { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+
+/* o menu fica sobre o bloco verde */
+.repouso .nav-links { color: var(--paper); }
+
+/* 3. Fenda */
+.fenda { background: var(--forest); color: var(--paper); display: flex; flex-direction: column; }
+.fenda .blade { z-index: 0; } /* atrás das letras: o nome continua legível */
+.fenda h1 { z-index: 1; }
+.fenda-stage { position: relative; flex: 1; display: grid; place-items: center; }
+.fenda h1 { position: relative; font-size: clamp(90px, 17vw, 290px); text-align: center; }
+.half { display: block; }
+.half > span { display: block; white-space: nowrap; }
+.half > span:not(:last-child) { display: inline-block; margin-right: 0.18em; }
+/* a linha de corte sobe da esquerda para a direita, como a lâmina */
+.half.top { clip-path: polygon(-5% -5%, 105% -5%, 105% 22%, -5% 82%); animation: up 500ms var(--ease-out) 450ms both; }
+.half.bottom { position: absolute; inset: 0; clip-path: polygon(-5% 82%, 105% 22%, 105% 105%, -5% 105%); animation: down 500ms var(--ease-out) 450ms both; }
+.half.top { transform: translate(-6px, -12px); }
+.half.bottom { transform: translate(6px, 12px); }
+@keyframes up { from { transform: none; } }
+@keyframes down { from { transform: none; } }
+.fenda-foot { position: relative; z-index: 3; display: flex; align-items: center; gap: 24px; padding: 0 5vw 104px; }
+.fenda-foot img { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; }
+.fenda-foot p { max-width: 36ch; margin-right: auto; }
+.fenda-foot .actions { margin: 0; }
+.fenda .btn-solid { background: var(--edge); border-color: var(--edge); color: var(--ink); }
+
+@media (max-width: 760px) {
+  .nav-links { gap: 16px; }
+  .golpe-photo { width: 100%; height: 56%; inset: 0 0 auto 0; clip-path: polygon(0 0, 100% 0, 100% 72%, 0 100%); }
+  @keyframes open { from { clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); } }
+  .golpe-text { bottom: 96px; right: 5vw; }
+  .repouso::before { width: 100%; height: 34%; }
+  .repouso .nav { color: var(--paper); }
+  .repouso-text { top: auto; bottom: 96px; right: 7vw; translate: none; }
+  .repouso-text img { display: none; }
+  .fenda h1 { font-size: 30vw; }
+  .half > span:not(:last-child) { display: block; margin: 0; }
+  .fenda-foot { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .fenda-foot img { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .golpe-photo, .golpe h1, .golpe p, .golpe .actions, .half.top, .half.bottom { animation: fade 200ms ease both; }
+  .btn { transition: none; }
+}

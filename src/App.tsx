@@ -1,31 +1,30 @@
-import BackgroundGeometry from './components/BackgroundGeometry';
+import ScrollBackground from './components/ScrollBackground';
 import Hero from './components/Hero';
+import Nav from './components/Nav';
 import About from './components/About';
 import Projects from './components/Projects';
-import Skills from './components/Skills';
 import Experience from './components/Experience';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
-import SectionDivider from './components/SectionDivider';
+import SkipLink from './components/SkipLink';
+import ScrollProgress from './components/ScrollProgress';
 import { LanguageProvider } from './i18n/LanguageContext';
 
 export default function App() {
   return (
     <LanguageProvider>
-      <div className="font-heading bg-paper text-ink relative">
-        <BackgroundGeometry />
+      <div className="font-heading bg-ink text-paper relative">
+        <SkipLink />
+        <ScrollProgress />
+        <ScrollBackground />
+        <Nav />
         <Hero />
-        <SectionDivider />
-        <About />
-        <SectionDivider />
+        <main id="conteudo" tabIndex={-1} className="outline-none">
         <Projects />
-        <SectionDivider />
-        <Skills />
-        <SectionDivider />
+        <About />
         <Experience />
-        <SectionDivider />
         <Contact />
-        <SectionDivider />
+        </main>
         <Footer />
       </div>
     </LanguageProvider>

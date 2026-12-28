@@ -13,13 +13,3 @@ export function PlusMark({ style }: { style: CSSProperties }) {
     </span>
   );
 }
-
-/** Column-edge marks sitting on a row's bottom border, present at every bordered horizontal line. */
-export function EdgeMarks() {
-  return (
-    <>
-      <PlusMark style={{ left: 0, bottom: '-8.5px', transform: 'translateX(-50%)' }} />
-      <PlusMark style={{ left: '100%', bottom: '-8.5px', transform: 'translateX(-50%)' }} />
-    </>
-  );
-}

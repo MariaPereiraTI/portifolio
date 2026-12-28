@@ -1,28 +1,28 @@
 import type { Project } from '../types';
 import { projectsStatic } from '../data/projects';
-import ProjectCard from './ProjectCard';
+import ProjectChapter from './ProjectChapter';
+import ProjectList from './ProjectList';
 import SectionHeading from './SectionHeading';
-import BorderedColumn from './BorderedColumn';
+import Section from './Section';
 import { useContent } from '../i18n/content';
 
+/** Quatro capítulos grandes (imagem alternando de lado) e o resto numa lista de texto. */
 export default function Projects() {
   const t = useContent();
-  const projects: Project[] = projectsStatic.map((item, i) => ({ ...item, ...t.projects.items[i] }));
-  const [featured, ...rest] = projects;
+  const all: Project[] = projectsStatic.map((item, i) => ({ ...item, ...t.projects.items[i] }));
+  const chapters = all.filter((p) => p.featured || p.chapter);
+  const rest = all.filter((p) => !p.featured && !p.chapter);
 
   return (
-    <section id="projetos" className="relative z-10 px-[6vw] pt-6 pb-[100px]">
-      <BorderedColumn maxWidth={1100} className="px-8 md:px-10 py-9">
-        <SectionHeading title={t.projects.title} subtitle={t.projects.subtitle} />
-        <div className="flex flex-col gap-12">
-          <ProjectCard project={featured} index="01" variant="featured" />
-          <div className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-            {rest.map((project, i) => (
-              <ProjectCard key={project.title} project={project} index={String(i + 2).padStart(2, '0')} />
-            ))}
-          </div>
-        </div>
-      </BorderedColumn>
-    </section>
+    <Section id="projetos">
+      <SectionHeading title={t.projects.title} subtitle={t.projects.subtitle} />
+      <div className="flex flex-col gap-14 md:gap-20">
+        {chapters.map((project, i) => (
+          <ProjectChapter key={project.title} project={project} flip={i % 2 === 1} />
+        ))}
+      </div>
+      <h3 className="mb-6 mt-20 text-[22px] font-semibold text-paper">{t.projects.moreTitle}</h3>
+      <ProjectList projects={rest} />
+    </Section>
   );
 }

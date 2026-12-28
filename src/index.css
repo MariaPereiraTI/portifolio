@@ -11,28 +11,77 @@ html {
 }
 
 html, body {
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
-  background: #F4F2E8;
+  background: #070d09;
 }
 
 ::selection {
-  background: #354F3A;
-  color: #F4F2E8;
+  background: #27392c;
+  color: #eeede3;
 }
 
 /* Entrance reveal used by <Reveal>. Starts hidden only once JS confirms it
    can animate in — see useInView — so content is never stuck invisible. */
 .reveal {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+  transform: translateY(14px);
+  transition: opacity 0.7s cubic-bezier(0.23, 1, 0.32, 1), transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
 }
 .reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+
+/* Fundo depois dos projetos: a ilustração fica apenas sugerida. */
+canvas.is-calm {
+  filter: blur(14px) saturate(0.7);
+}
+canvas {
+  transition: filter 0.9s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Entrada em sequência (ver RevealGroup): um bloco por vez, uma só vez, com a curva forte do projeto. */
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+.reveal-group .reveal-item {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+.reveal-group.is-visible .reveal-item {
+  opacity: 1;
+  transform: none;
+}
+.reveal-group .clip-item {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1s var(--ease-in-out);
+}
+.reveal-group.is-visible .clip-item {
+  clip-path: inset(0);
+}
+.reveal-group .draw-line {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.1s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+.reveal-group.is-visible .draw-line {
+  transform: scaleX(1);
+}
+.reveal-group .mask-line > span {
+  display: block;
+  transform: translateY(105%);
+  transition: transform 0.9s var(--ease-out);
+}
+.reveal-group.is-visible .mask-line > span {
+  transform: none;
 }
 
 /* Faint editorial grid, used sparingly behind the hero/about sections. */
@@ -43,20 +92,40 @@ body {
   background-size: 64px 64px;
 }
 
-/* The Hero's condensed-title treatment (Archivo's width axis), reused for
-   every major heading on the page so titles share one typographic voice. */
+/* Títulos: serifada de display em peso único, em caixa normal. Contraste com o corpo
+   em Geist; sem negrito sintético, sem caixa alta. */
 .heading-condensed {
-  font-stretch: 62.5%;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .reveal {
-    opacity: 1;
+  /* movimento reduzido: sem deslocamento nem máscara; só um fade curto, sem atraso */
+  .reveal-group .reveal-item {
+    transform: none;
+    transition: opacity 0.2s ease;
+    transition-delay: 0ms;
+  }
+  .reveal-group .clip-item {
+    clip-path: none;
+    transition: none;
+  }
+  .reveal-group .draw-line {
     transform: none;
     transition: none;
+  }
+  .reveal-group .mask-line > span {
+    transform: none;
+    transition: none;
+  }
+  /* movimento reduzido: sem deslocamento, só um fade curto */
+  .reveal {
+    transform: none;
+    transition: opacity 0.2s ease;
   }
   * {
     animation-duration: 0.01ms !important;

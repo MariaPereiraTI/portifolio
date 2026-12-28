@@ -1,30 +1,36 @@
 import type { SkillGroup } from '../types';
-import Reveal from './Reveal';
-import { darkHoverText } from '../lib/interaction';
-import { headingCondensed } from '../lib/typography';
+import TechIcon from './TechIcon';
+import RevealGroup from './RevealGroup';
+import { label } from '../lib/typography';
+import { step } from '../lib/stagger';
 
 interface SkillGroupRowProps {
   group: SkillGroup;
-  index: string;
 }
 
-export default function SkillGroupRow({ group, index }: SkillGroupRowProps) {
+/** Cada grupo é uma linha: nome pequeno à esquerda, ferramentas grandes à direita, entrando em sequência. */
+export default function SkillGroupRow({ group }: SkillGroupRowProps) {
   const { title, items } = group;
   return (
-    <Reveal>
-      <div className="grid grid-cols-1 md:grid-cols-[220px_1fr] gap-4 md:gap-10 items-start border-t border-night py-8">
-        <div className="flex items-center gap-3">
-          <span className="text-sm font-bold text-sage/60" aria-hidden="true">{index}</span>
-          <h3 className={`${headingCondensed} font-black text-lg md:text-xl uppercase tracking-tight text-bone`}>{title}</h3>
-        </div>
-        <div className="flex flex-wrap gap-x-7 gap-y-3">
-          {items.map((item) => (
-            <span key={item} className={`text-[15px] font-medium ${darkHoverText}`}>
+    <RevealGroup className="relative grid items-baseline gap-4 py-6 md:grid-cols-[110px_1fr] md:gap-6">
+      <div className="draw-line absolute inset-x-0 top-0 h-px bg-paper/15" />
+      <h3 className={`reveal-item m-0 text-[13px] font-medium text-sage ${label}`} style={step(1)}>
+        {title}
+      </h3>
+      <ul className="m-0 flex list-none flex-wrap gap-x-6 gap-y-2 p-0">
+        {items.map((item, i) => (
+          <li
+            key={item}
+            style={step(i + 2)}
+            className="heading-condensed reveal-item text-[clamp(24px,2.4vw,32px)] leading-[1.1] text-bone/80 hover:text-paper"
+          >
+            <span className="inline-flex items-center gap-3">
+              <TechIcon name={item} className="h-[0.8em] w-[0.8em] shrink-0 text-sage" />
               {item}
             </span>
-          ))}
-        </div>
-      </div>
-    </Reveal>
+          </li>
+        ))}
+      </ul>
+    </RevealGroup>
   );
 }

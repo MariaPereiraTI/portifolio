@@ -52,7 +52,7 @@ export default function LanguageSwitcher() {
         aria-expanded={open}
         aria-haspopup="listbox"
         aria-label={`${t.languageSwitcher.selectedLanguage}: ${selected}`}
-        className={`flex items-center gap-1.5 h-11 px-3 border border-forest text-sage text-xs font-bold tracking-[0.1em] no-underline hover:border-sage hover:text-paper transition-colors duration-200 ${focusRing}`}
+        className={`flex items-center gap-1.5 h-11 px-3 border border-forest text-sage text-xs font-bold tracking-[0.1em] no-underline hover:border-sage hover:text-paper transition-[color,border-color,transform] duration-200 ease-out-strong active:scale-[0.97] ${focusRing}`}
       >
         {selected}
         <FiChevronDown
@@ -66,7 +66,7 @@ export default function LanguageSwitcher() {
         <ul
           role="listbox"
           aria-label={t.languageSwitcher.selectLanguage}
-          className="absolute right-0 top-[calc(100%+6px)] w-[168px] bg-ink border border-night z-50"
+          className="absolute right-0 top-[calc(100%+6px)] w-[168px] origin-top-right animate-pop bg-ink border border-night z-50"
         >
           {languages.map((l) => {
             const isActive = selected === l.code;
@@ -92,7 +92,7 @@ export default function LanguageSwitcher() {
                     />
                     {l.label}
                   </span>
-                  <span className="text-[11px] text-sage/60 tabular-nums" aria-hidden="true">{l.code}</span>
+                  <span className="text-[12px] text-sage/85 tabular-nums" aria-hidden="true">{l.code}</span>
                 </button>
               </li>
             );

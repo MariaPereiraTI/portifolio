@@ -1,27 +1,35 @@
-import Reveal from './Reveal';
+import RevealGroup from './RevealGroup';
+import { PlusMark } from './GridMark';
+import { step } from '../lib/stagger';
 
 interface SectionHeadingProps {
   title: string;
   subtitle?: string;
-  light?: boolean;
 }
 
-export default function SectionHeading({ title, subtitle, light }: SectionHeadingProps) {
+/** Título que sobe de dentro de uma máscara, frase de apoio e uma linha que se desenha, com a cicatriz na ponta. */
+export default function SectionHeading({ title, subtitle }: SectionHeadingProps) {
   return (
-    <Reveal className="mb-14 md:mb-16">
-      <h2
-        className={`heading-condensed font-black uppercase tracking-tight leading-[0.95] text-[clamp(28px,4.2vw,48px)] m-0 mb-4 ${
-          light ? 'text-bone' : 'text-ink'
-        }`}
-      >
-        {title}
-      </h2>
-      <div className={`h-px w-[100px] mb-5 ${light ? 'bg-sage' : 'bg-forest'}`} />
-      {subtitle && (
-        <p className={`text-[16px] leading-[1.75] max-w-[540px] ${light ? 'text-sage/90' : 'text-ink/65'}`}>
-          {subtitle}
-        </p>
-      )}
-    </Reveal>
+    <RevealGroup className="mb-14 md:mb-20">
+      <div className="flex flex-col gap-5">
+        <h2 className="heading-condensed m-0 text-title text-paper">
+          <span className="mask-line block overflow-hidden pb-[0.14em] -mb-[0.14em]">
+            <span>{title}</span>
+          </span>
+        </h2>
+        {subtitle && (
+          <p className="reveal-item m-0 max-w-[34em] text-[17px] leading-[1.7] text-bone/80" style={step(2)}>
+            {subtitle}
+          </p>
+        )}
+      </div>
+      <div className="relative mt-8 h-px w-full">
+        <div
+          className="draw-line absolute inset-0 bg-gradient-to-r from-paper/40 via-paper/15 to-transparent"
+          style={step(1)}
+        />
+        <PlusMark style={{ left: 0, top: '50%', transform: 'translate(0, -50%)' }} />
+      </div>
+    </RevealGroup>
   );
 }

@@ -43,6 +43,7 @@ export const projectsStatic: ProjectStatic[] = [
     mockBg: 'linear-gradient(135deg,#1D2B22,#617A55)',
     emoji: '📱',
     image: xiaoleeMobileImg,
+    featured: 'frontend',
   },
   {
     tagBg: '#7C3AED',
@@ -51,6 +52,7 @@ export const projectsStatic: ProjectStatic[] = [
     mockBg: 'linear-gradient(135deg,#2A1B4D,#7C3AED)',
     emoji: '🚗',
     image: chegaJuntoImg,
+    chapter: true,
   },
   {
     tagBg: '#354F3A',
@@ -67,6 +69,7 @@ export const projectsStatic: ProjectStatic[] = [
     mockBg: 'linear-gradient(135deg,#0B0F0C,#1F6B3E)',
     emoji: '🎵',
     image: trackfund3Img,
+    featured: 'backend',
   },
   {
     tagBg: '#84CC16',
@@ -75,6 +78,7 @@ export const projectsStatic: ProjectStatic[] = [
     mockBg: 'linear-gradient(135deg,#0B0F0C,#3F5F12)',
     emoji: '⚽',
     image: chainplayImg,
+    featured: 'frontend',
     isRepo: true,
   },
   {

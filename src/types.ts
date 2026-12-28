@@ -23,6 +23,10 @@ export interface Project {
   image?: string;
   /** url points to a source repository instead of a live site */
   isRepo?: boolean;
+  /** shown in the featured block, with the role played on it */
+  featured?: 'frontend' | 'backend';
+  /** entra como capítulo grande mesmo sem papel declarado */
+  chapter?: boolean;
 }
 
 export interface SkillGroup {
