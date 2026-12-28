@@ -2,23 +2,21 @@ import type { Project } from '../types';
 import RevealGroup from './RevealGroup';
 import { step } from '../lib/stagger';
 import { focusRing } from '../lib/interaction';
-import { label, headingCondensed } from '../lib/typography';
+import { headingCondensed } from '../lib/typography';
 import { useContent } from '../i18n/content';
 
 interface FeaturedProjectProps {
   project: Project;
-  /** puts the media on the right on wide screens */
-  flip?: boolean;
 }
 
-export default function FeaturedProject({ project, flip = false }: FeaturedProjectProps) {
+export default function FeaturedProject({ project }: FeaturedProjectProps) {
   const t = useContent();
-  const { tag, tagBg, title, desc, stack, url, mockBg, emoji, image, isRepo, featured } = project;
+  const { tag, title, desc, stack, url, mockBg, emoji, image, isRepo, featured } = project;
 
   return (
-    <RevealGroup className="relative grid items-center gap-8 pt-9 md:grid-cols-2 md:gap-14">
+    <RevealGroup className="relative grid items-center gap-8 pt-9 md:grid-cols-[1fr_1.3fr] md:gap-14">
       <div className="draw-line absolute inset-x-0 top-0 h-px bg-paper/15" />
-        <div className={`clip-item ${flip ? 'md:order-2' : ''}`}>
+        <div className="clip-item md:order-2">
           <a
             href={url}
             target="_blank"
@@ -41,27 +39,17 @@ export default function FeaturedProject({ project, flip = false }: FeaturedProje
           </a>
         </div>
 
-        <div className={flip ? 'md:order-1' : ''}>
-          <div style={step(1)} className="reveal-item mb-4 flex flex-wrap items-center gap-3">
-            <span className={`inline-flex items-center gap-2 border border-sage/40 px-3 py-1 text-[12px] text-sage ${label}`}>
-              <span className="inline-block h-2 w-2" style={{ background: tagBg }} aria-hidden="true" />
-              {tag}
-            </span>
-            {featured && (
-              <span className={`bg-paper px-3 py-1 text-[12px] text-ink ${label}`}>
-                {t.projects.roleLabel}: {t.projects.roles[featured]}
-              </span>
-            )}
-          </div>
+        <div className="md:order-1">
+          <p style={step(1)} className="reveal-item m-0 mb-4 text-[15px] text-sage">
+            {featured && <strong className="font-semibold text-paper">{t.projects.roles[featured]}</strong>}
+            {featured && ' · '}
+            {tag}
+          </p>
           <h3 style={step(2)} className={`${headingCondensed} reveal-item mb-3 text-[32px] leading-[1.05] text-paper md:text-[44px]`}>{title}</h3>
-          <p style={step(3)} className="reveal-item mb-5 max-w-[460px] text-[15.5px] leading-[1.75] text-bone/75">{desc}</p>
-          <div style={step(4)} className="reveal-item mb-6 flex flex-wrap gap-2">
-            {stack.map((s) => (
-              <span key={s} className="border border-paper/25 px-2.5 py-1 text-[11.5px] font-semibold text-bone">
-                {s}
-              </span>
-            ))}
-          </div>
+          <p style={step(3)} className="reveal-item mb-5 max-w-[460px] text-[16.5px] leading-[1.7] text-bone/85">{desc}</p>
+          <p style={step(4)} className="reveal-item m-0 mb-6 text-[14px] text-bone/75">
+            {stack.join(' / ')}
+          </p>
           <a
             href={url}
             target="_blank"

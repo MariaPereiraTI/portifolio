@@ -1,13 +1,10 @@
 import type { Project } from '../types';
 import { projectsStatic } from '../data/projects';
-import ProjectCard from './ProjectCard';
+import ProjectIndex from './ProjectIndex';
 import FeaturedProject from './FeaturedProject';
-import RevealGroup from './RevealGroup';
-import { step } from '../lib/stagger';
 import SectionHeading from './SectionHeading';
 import Section from './Section';
 import { useContent } from '../i18n/content';
-import { label } from '../lib/typography';
 
 export default function Projects() {
   const t = useContent();
@@ -19,18 +16,12 @@ export default function Projects() {
     <Section id="projetos">
         <SectionHeading title={t.projects.title} subtitle={t.projects.subtitle} />
         <div className="flex flex-col gap-14">
-          {featured.map((project, i) => (
-            <FeaturedProject key={project.title} project={project} flip={i % 2 === 1} />
+          {featured.map((project) => (
+            <FeaturedProject key={project.title} project={project} />
           ))}
         </div>
-        <h3 className={`mt-20 mb-8 text-[12px] text-sage ${label}`}>{t.projects.moreTitle}</h3>
-        <RevealGroup className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-          {rest.map((project, i) => (
-            <div key={project.title} className="reveal-item" style={step(i % 3)}>
-              <ProjectCard project={project} />
-            </div>
-          ))}
-        </RevealGroup>
+        <h3 className="mb-6 mt-24 text-[22px] font-semibold text-paper">{t.projects.moreTitle}</h3>
+        <ProjectIndex projects={rest} />
     </Section>
   );
 }
