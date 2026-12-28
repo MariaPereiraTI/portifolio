@@ -11,14 +11,14 @@ interface SectionHeadingProps {
 export default function SectionHeading({ title, subtitle }: SectionHeadingProps) {
   return (
     <RevealGroup className="mb-14 md:mb-20">
-      <div className="grid items-end gap-6 md:grid-cols-[1fr_minmax(0,340px)] md:gap-16">
+      <div className="flex flex-col gap-5">
         <h2 className="heading-condensed m-0 text-title text-paper">
           <span className="mask-line block overflow-hidden pb-[0.14em] -mb-[0.14em]">
             <span>{title}</span>
           </span>
         </h2>
         {subtitle && (
-          <p className="reveal-item m-0 max-w-[340px] text-[16px] leading-[1.7] text-bone/70" style={step(2)}>
+          <p className="reveal-item m-0 max-w-[34em] text-[17px] leading-[1.7] text-bone/80" style={step(2)}>
             {subtitle}
           </p>
         )}

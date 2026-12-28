@@ -1,9 +1,8 @@
 import ScrollBackground from './components/ScrollBackground';
 import Hero from './components/Hero';
-import Intro from './components/Intro';
+import Nav from './components/Nav';
 import About from './components/About';
 import Projects from './components/Projects';
-import Skills from './components/Skills';
 import Experience from './components/Experience';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
@@ -18,12 +17,11 @@ export default function App() {
         <SkipLink />
         <ScrollProgress />
         <ScrollBackground />
+        <Nav />
         <Hero />
         <main id="conteudo" tabIndex={-1} className="outline-none">
-        <Intro />
-        <About />
         <Projects />
-        <Skills />
+        <About />
         <Experience />
         <Contact />
         </main>

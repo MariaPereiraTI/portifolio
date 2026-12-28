@@ -79,6 +79,7 @@ interface Content {
   };
   experience: {
     title: string;
+    achievementsTitle: string;
     items: ExperienceText[];
   };
   contact: {
@@ -98,7 +99,7 @@ export const content: Record<Lang, Content> = {
       about: 'Sobre',
       projects: 'Projetos',
       skills: 'Skills',
-      experience: 'Experiência',
+      experience: 'Trajetória',
       home: 'Início',
       mainNav: 'Principal',
       contact: 'Contato',
@@ -123,7 +124,7 @@ export const content: Record<Lang, Content> = {
     },
     about: {
       title: 'Sobre mim',
-      subtitle: 'Minha formação e as conquistas que mais me orgulham até aqui.',
+      subtitle: 'Quem sou e o que uso para construir.',
       introBefore:
         'Sou formada pelo CETI Liceu Parnaibano, onde desenvolvi habilidades práticas em manutenção de computadores, redes, desenvolvimento em ',
       introAfter: ', banco de dados e estruturas de dados — uma base sólida que carrego em cada projeto que construo.',
@@ -131,24 +132,20 @@ export const content: Record<Lang, Content> = {
         {
           tag: 'Programa "Do Piauí para o Mundo"',
           title: '1º lugar na trilha UESPI e intercâmbio para a China',
-          desc: 'A convite do Prof. Dr. Rodrigo Baluz, integrei o programa "Do Piauí para o Mundo", liderando uma equipe ao lado de Jeiel Santos, Josué Klaysler e Matheus Wallace Alves Cunha. Passamos por ideação, documentação, construção do MVP, pitch técnico e pitch de negócio, resolvendo uma dor real vivida pela Universidade Estadual do Piauí (UESPI), até a grande final em Teresina, onde conquistamos o 1º lugar da trilha UESPI.',
+          desc: 'Liderei uma equipe da ideação ao pitch final, resolvendo uma dor real da UESPI. Vencemos a trilha e garantimos o intercâmbio na China.',
           stats: [{ value: '1º', label: 'lugar na trilha UESPI' }],
-          badge: 'Intercâmbio conquistado para a China 🇨🇳✈️',
         },
         {
           tag: 'Projeto acadêmico · Dupla',
           title: 'Nota máxima com metade da equipe',
-          desc: 'Em um projeto pensado para times de três pessoas, eu e Jeiel Santos assumimos sozinhos todas as etapas do desenvolvimento de software — levantamento de requisitos, casos de uso, documentação e criação do protótipo funcional. Mesmo com a carga extra, fomos uma das duas únicas duplas a alcançar nota máxima entre as equipes.',
-          badge: 'Convite para bolsa estudantil e continuidade do projeto',
+          desc: 'Em dupla, assumimos sozinhos um projeto pensado para três pessoas e fomos uma das duas únicas duplas com nota máxima. Rendeu convite para bolsa estudantil.',
+          stats: [{ value: 'Top 2', label: 'duplas com nota máxima' }],
         },
         {
-          tag: 'Maratona Tech 2024 · Olimpíada Nacional de Soluções Tecnológicas',
+          tag: 'Maratona Tech 2024',
           title: '35º lugar nacional entre mais de 2 mil escolas',
-          desc: 'Ainda no CETI Liceu Parnaibano, participei da Maratona Tech 2024 com a Saúde na Zona Rural — um chatbot criado para levar informação, suporte e saúde a zonas rurais. Nossa equipe conquistou o 35º lugar entre mais de 2 mil escolas e 200 mil estudantes de todo o Brasil.',
-          stats: [
-            { value: '35º', label: 'lugar entre +2 mil escolas' },
-            { value: '200 mil+', label: 'estudantes em todo o Brasil' },
-          ],
+          desc: 'Chatbot de saúde para zonas rurais, entre mais de 200 mil estudantes de todo o Brasil.',
+          stats: [{ value: '35º', label: 'lugar nacional' }],
         },
       ],
     },
@@ -209,22 +206,23 @@ export const content: Record<Lang, Content> = {
       ],
     },
     skills: {
-      title: 'Stack & Skills',
-      subtitle: 'Ferramentas que uso no dia a dia para construir interfaces e explorar dados.',
-      groups: [{ title: 'Front-end' }, { title: 'Dados' }, { title: 'Ferramentas' }],
+      title: 'Stack',
+      subtitle: 'O que uso com confiança no dia a dia.',
+      groups: [{ title: 'Front-end' }, { title: 'Back-end' }],
     },
     experience: {
-      title: 'Experiência',
+      title: 'Trajetória',
+      achievementsTitle: 'Conquistas',
       items: [
         {
           period: '2026 — atual',
           role: 'Engenheira de Software Web3 | Front-end',
-          desc: 'Atuação focada no desenvolvimento frontend de aplicações descentralizadas, transformando arquiteturas complexas de blockchain em experiências de usuário (UX) fluidas, intuitivas e seguras.',
+          desc: 'Front-end de aplicações descentralizadas: transformo arquiteturas complexas de blockchain em interfaces claras, rápidas e seguras.',
         },
         {
           period: '2025 — 2026',
           role: 'Analista de TI',
-          desc: 'Atuação técnica focada na sustentação de sistemas, garantia de qualidade e suporte à infraestrutura de tecnologia da empresa. Responsável por assegurar a estabilidade das ferramentas corporativas e apoiar a continuidade dos processos de negócio através de diagnósticos precisos e melhoria contínua.',
+          desc: 'Sustentação de sistemas, qualidade e suporte à infraestrutura de TI da empresa.',
         },
       ],
     },
@@ -243,7 +241,7 @@ export const content: Record<Lang, Content> = {
       about: 'About',
       projects: 'Projects',
       skills: 'Skills',
-      experience: 'Experience',
+      experience: 'Journey',
       home: 'Home',
       mainNav: 'Main',
       contact: 'Contact',
@@ -268,7 +266,7 @@ export const content: Record<Lang, Content> = {
     },
     about: {
       title: 'About me',
-      subtitle: "My education and the achievements I'm most proud of so far.",
+      subtitle: 'Who I am and what I build with.',
       introBefore:
         "I'm a graduate of CETI Liceu Parnaibano, where I built hands-on skills in computer maintenance, networking, ",
       introAfter: ' development, databases, and data structures — a solid foundation I carry into every project I build.',
@@ -276,24 +274,20 @@ export const content: Record<Lang, Content> = {
         {
           tag: '"From Piauí to the World" Program',
           title: '1st place in the UESPI track and an exchange trip to China',
-          desc: 'At the invitation of Prof. Dr. Rodrigo Baluz, I joined the "From Piauí to the World" program, leading a team alongside Jeiel Santos, Josué Klaysler, and Matheus Wallace Alves Cunha. We went through ideation, documentation, MVP development, and both technical and business pitches, solving a real pain point faced by the State University of Piauí (UESPI), all the way to the final in Teresina, where we won 1st place in the UESPI track.',
+          desc: 'I led a team from ideation to the final pitch, solving a real pain at UESPI. We won the track and earned the exchange trip to China.',
           stats: [{ value: '1st', label: 'place in the UESPI track' }],
-          badge: 'Exchange trip to China earned 🇨🇳✈️',
         },
         {
-          tag: 'Academic Project · Pair',
+          tag: 'Academic project · Pair',
           title: 'Top grade with half the team',
-          desc: 'In a project designed for three-person teams, Jeiel Santos and I handled every stage of software development on our own — requirements gathering, use cases, documentation, and a working prototype. Despite the extra workload, we were one of only two pairs to reach the top grade among all the teams.',
-          badge: 'Invited for a student scholarship and to continue the project',
+          desc: 'As a pair, we took on a project designed for three people and were one of only two pairs with the top grade. It led to a student scholarship invitation.',
+          stats: [{ value: 'Top 2', label: 'pairs with the top grade' }],
         },
         {
-          tag: 'Maratona Tech 2024 · National Olympiad of Technological Solutions',
-          title: '35th place nationally among more than 2,000 schools',
-          desc: 'Still at CETI Liceu Parnaibano, I took part in Maratona Tech 2024 with Saúde na Zona Rural — a chatbot built to bring information, support, and healthcare access to rural areas. Our team placed 35th among more than 2,000 schools and 200,000 students across Brazil.',
-          stats: [
-            { value: '35th', label: 'place among 2,000+ schools' },
-            { value: '200k+', label: 'students across Brazil' },
-          ],
+          tag: 'Maratona Tech 2024',
+          title: '35th place nationally among 2,000+ schools',
+          desc: 'A health chatbot for rural areas, among more than 200,000 students across Brazil.',
+          stats: [{ value: '35th', label: 'place nationally' }],
         },
       ],
     },
@@ -354,22 +348,23 @@ export const content: Record<Lang, Content> = {
       ],
     },
     skills: {
-      title: 'Stack & Skills',
-      subtitle: 'Tools I use day to day to build interfaces and explore data.',
-      groups: [{ title: 'Front-end' }, { title: 'Data' }, { title: 'Tools' }],
+      title: 'Stack',
+      subtitle: 'What I use with confidence every day.',
+      groups: [{ title: 'Front-end' }, { title: 'Back-end' }],
     },
     experience: {
-      title: 'Experience',
+      title: 'Journey',
+      achievementsTitle: 'Achievements',
       items: [
         {
           period: '2026 — present',
           role: 'Web3 Software Engineer | Front-end',
-          desc: 'Focused on front-end development for decentralized applications, turning complex blockchain architectures into fluid, intuitive, and secure user experiences.',
+          desc: 'Front-end for decentralized apps: turning complex blockchain architectures into clear, fast, secure interfaces.',
         },
         {
           period: '2025 — 2026',
           role: 'IT Analyst',
-          desc: "Technical role focused on systems support, quality assurance, and the company's IT infrastructure. Responsible for ensuring the stability of corporate tools and supporting business continuity through precise diagnostics and continuous improvement.",
+          desc: 'Systems support, quality assurance and IT infrastructure for the company.',
         },
       ],
     },
@@ -388,7 +383,7 @@ export const content: Record<Lang, Content> = {
       about: 'Sobre',
       projects: 'Proyectos',
       skills: 'Skills',
-      experience: 'Experiencia',
+      experience: 'Trayectoria',
       home: 'Inicio',
       mainNav: 'Principal',
       contact: 'Contacto',
@@ -413,32 +408,28 @@ export const content: Record<Lang, Content> = {
     },
     about: {
       title: 'Sobre mí',
-      subtitle: 'Mi formación y los logros de los que más me enorgullezco hasta ahora.',
+      subtitle: 'Quién soy y con qué construyo.',
       introBefore:
         'Me gradué del CETI Liceu Parnaibano, donde desarrollé habilidades prácticas en mantenimiento de computadoras, redes, desarrollo en ',
       introAfter: ', bases de datos y estructuras de datos — una base sólida que llevo a cada proyecto que construyo.',
       highlights: [
         {
-          tag: 'Programa "De Piauí para el Mundo"',
-          title: '1er lugar en la pista UESPI e intercambio a China',
-          desc: 'Por invitación del Prof. Dr. Rodrigo Baluz, me uní al programa "De Piauí para el Mundo", liderando un equipo junto a Jeiel Santos, Josué Klaysler y Matheus Wallace Alves Cunha. Pasamos por ideación, documentación, construcción del MVP, pitch técnico y pitch de negocio, resolviendo un problema real de la Universidad Estatal de Piauí (UESPI), hasta la gran final en Teresina, donde conquistamos el 1er lugar de la pista UESPI.',
-          stats: [{ value: '1er', label: 'lugar en la pista UESPI' }],
-          badge: 'Intercambio conquistado a China 🇨🇳✈️',
+          tag: 'Programa "Do Piauí para o Mundo"',
+          title: '1er lugar en la ruta UESPI e intercambio a China',
+          desc: 'Lideré un equipo desde la ideación hasta el pitch final, resolviendo un problema real de la UESPI. Ganamos la ruta y el intercambio a China.',
+          stats: [{ value: '1º', label: 'lugar en la ruta UESPI' }],
         },
         {
           tag: 'Proyecto académico · Dupla',
           title: 'Nota máxima con la mitad del equipo',
-          desc: 'En un proyecto pensado para equipos de tres personas, Jeiel Santos y yo asumimos solos todas las etapas del desarrollo de software — levantamiento de requisitos, casos de uso, documentación y creación del prototipo funcional. Aun con la carga extra, fuimos una de las dos únicas duplas en alcanzar la nota máxima entre los equipos.',
-          badge: 'Invitación para beca estudiantil y continuidad del proyecto',
+          desc: 'En dupla, asumimos solas un proyecto pensado para tres personas y fuimos una de las dos únicas duplas con nota máxima. Resultó en una invitación a una beca estudiantil.',
+          stats: [{ value: 'Top 2', label: 'duplas con nota máxima' }],
         },
         {
-          tag: 'Maratona Tech 2024 · Olimpiada Nacional de Soluciones Tecnológicas',
+          tag: 'Maratona Tech 2024',
           title: '35º lugar nacional entre más de 2 mil escuelas',
-          desc: 'Todavía en el CETI Liceu Parnaibano, participé en la Maratona Tech 2024 con Saúde na Zona Rural — un chatbot creado para llevar información, apoyo y salud a zonas rurales. Nuestro equipo conquistó el 35º lugar entre más de 2 mil escuelas y 200 mil estudiantes de todo Brasil.',
-          stats: [
-            { value: '35º', label: 'lugar entre +2 mil escuelas' },
-            { value: '200 mil+', label: 'estudiantes en todo Brasil' },
-          ],
+          desc: 'Un chatbot de salud para zonas rurales, entre más de 200 mil estudiantes de todo Brasil.',
+          stats: [{ value: '35º', label: 'lugar nacional' }],
         },
       ],
     },
@@ -499,22 +490,23 @@ export const content: Record<Lang, Content> = {
       ],
     },
     skills: {
-      title: 'Stack & Skills',
-      subtitle: 'Herramientas que uso en el día a día para construir interfaces y explorar datos.',
-      groups: [{ title: 'Front-end' }, { title: 'Datos' }, { title: 'Herramientas' }],
+      title: 'Stack',
+      subtitle: 'Lo que uso con confianza en el día a día.',
+      groups: [{ title: 'Front-end' }, { title: 'Back-end' }],
     },
     experience: {
-      title: 'Experiencia',
+      title: 'Trayectoria',
+      achievementsTitle: 'Logros',
       items: [
         {
           period: '2026 — actual',
           role: 'Ingeniera de Software Web3 | Front-end',
-          desc: 'Enfoque en el desarrollo frontend de aplicaciones descentralizadas, transformando arquitecturas complejas de blockchain en experiencias de usuario (UX) fluidas, intuitivas y seguras.',
+          desc: 'Front-end de aplicaciones descentralizadas: convierto arquitecturas complejas de blockchain en interfaces claras, rápidas y seguras.',
         },
         {
           period: '2025 — 2026',
           role: 'Analista de TI',
-          desc: 'Actuación técnica enfocada en el soporte de sistemas, garantía de calidad y soporte a la infraestructura tecnológica de la empresa. Responsable de asegurar la estabilidad de las herramientas corporativas y apoyar la continuidad de los procesos de negocio mediante diagnósticos precisos y mejora continua.',
+          desc: 'Soporte de sistemas, calidad e infraestructura de TI de la empresa.',
         },
       ],
     },

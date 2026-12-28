@@ -11,9 +11,9 @@ interface SkillGroupRowProps {
 export default function SkillGroupRow({ group }: SkillGroupRowProps) {
   const { title, items } = group;
   return (
-    <RevealGroup className="relative grid items-baseline gap-4 py-9 md:grid-cols-[240px_1fr] md:gap-16">
+    <RevealGroup className="relative grid items-baseline gap-4 py-9 md:max-w-[860px] md:grid-cols-[200px_1fr] md:gap-12">
       <div className="draw-line absolute inset-x-0 top-0 h-px bg-paper/15" />
-      <h3 className={`reveal-item m-0 text-[12px] font-medium text-sage ${label}`} style={step(1)}>
+      <h3 className={`reveal-item m-0 text-[13px] font-medium text-sage ${label}`} style={step(1)}>
         {title}
       </h3>
       <ul className="m-0 flex list-none flex-wrap gap-x-8 gap-y-2 p-0">
