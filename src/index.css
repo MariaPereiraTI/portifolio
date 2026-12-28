@@ -36,6 +36,14 @@ body {
 }
 
 
+/* Fundo depois dos projetos: a ilustração fica apenas sugerida. */
+canvas.is-calm {
+  filter: blur(14px) saturate(0.7);
+}
+canvas {
+  transition: filter 0.9s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
 /* Entrada em sequência (ver RevealGroup): um bloco por vez, uma só vez, com a curva forte do projeto. */
 :root {
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);

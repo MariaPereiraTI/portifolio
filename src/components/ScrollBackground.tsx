@@ -4,7 +4,10 @@ import { FRAME_COUNT, nearestDecoded, onFrameDecoded, want } from '../lib/frames
 const GRAIN =
   "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -0.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")";
 
-const DARKEN = 0.68; // escurecimento máximo, para o texto ler bem
+/** Escurecimento máximo do fundo. No desktop o texto fica numa coluna à esquerda com uma sombra própria, então o fundo pode respirar. */
+const darken = () => (innerWidth >= 768 ? 0.42 : 0.64);
+/** Em telas largas a personagem desloca-se para a direita, liberando a coluna do texto. */
+const offset = (width: number, height: number) => (width / height > 1.15 ? width * 0.12 : 0);
 
 /**
  * Um único fundo fixo para a página toda. A animação avança com a rolagem e os quadros
@@ -14,10 +17,12 @@ const DARKEN = 0.68; // escurecimento máximo, para o texto ler bem
 export default function ScrollBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const shadeRef = useRef<HTMLDivElement>(null);
+  const scrimRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current!;
     const shade = shadeRef.current!;
+    const scrim = scrimRef.current!;
     const ctx = canvas.getContext('2d', { alpha: false })!;
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const last = FRAME_COUNT - 1;
@@ -29,10 +34,13 @@ export default function ScrollBackground() {
     let drawnKey = '';
     let disposed = false;
 
-    const goal = () => {
-      const range = document.documentElement.scrollHeight - innerHeight;
-      return (range > 0 ? Math.min(Math.max(scrollY / range, 0), 1) : 0) * last;
+    /** Onde a animação termina: quando a seção "Sobre" começa a entrar na tela, logo depois dos projetos. */
+    const animationEnd = () => {
+      const about = document.getElementById('sobre');
+      const end = (about ? about.getBoundingClientRect().top + scrollY : document.documentElement.scrollHeight) - innerHeight * 0.25;
+      return Math.max(end, innerHeight);
     };
+    const goal = () => Math.min(Math.max(scrollY / animationEnd(), 0), 1) * last;
 
     const cover = (bitmap: ImageBitmap) => {
       const { width, height } = canvas;
@@ -42,7 +50,7 @@ export default function ScrollBackground() {
       const scale = Math.min(Math.max(sx, sy), Math.min(sx, sy) * 1.9);
       const w = bitmap.width * scale;
       const h = bitmap.height * scale;
-      ctx.drawImage(bitmap, (width - w) / 2, (height - h) / 2, w, h);
+      ctx.drawImage(bitmap, (width - w) / 2 + offset(width, height), (height - h) / 2, w, h);
     };
 
     const draw = () => {
@@ -68,7 +76,12 @@ export default function ScrollBackground() {
     };
 
     const shadeNow = () => {
-      shade.style.opacity = String(Math.min(scrollY / (innerHeight * 0.9), 1) * DARKEN);
+      const k = Math.min(scrollY / (innerHeight * 0.9), 1);
+      // depois dos projetos a imagem fica só sugerida: bem escura e desfocada
+      const calm = Math.min(Math.max((scrollY - animationEnd()) / (innerHeight * 0.7), 0), 1);
+      shade.style.opacity = String(k * darken() + calm * (0.9 - k * darken()));
+      scrim.style.opacity = String(k * (1 - calm));
+      canvas.classList.toggle('is-calm', calm > 0.02);
     };
 
     const tick = (now: number) => {
@@ -131,6 +144,14 @@ export default function ScrollBackground() {
     <div aria-hidden="true" className="fixed inset-0 z-0 pointer-events-none">
       <canvas ref={canvasRef} className="block w-full h-full" />
       <div ref={shadeRef} className="absolute inset-0 bg-ink opacity-0" />
+      {/* coluna do texto: sombra à esquerda, só no desktop, que cresce depois da abertura */}
+      <div
+        ref={scrimRef}
+        className="absolute inset-0 hidden opacity-0 md:block"
+        style={{ background: 'linear-gradient(90deg, rgba(7,13,9,0.95) 0%, rgba(7,13,9,0.82) 32%, rgba(7,13,9,0.3) 58%, transparent 76%)' }}
+      />
+      {/* costura da borda esquerda, onde a imagem foi deslocada */}
+      <div className="absolute inset-0 hidden md:block" style={{ background: 'linear-gradient(90deg, #070d09 0%, transparent 24%)' }} />
       {/* vinheta: escurece as bordas e deixa o centro (o rosto) respirar */}
       <div
         className="absolute inset-0"
