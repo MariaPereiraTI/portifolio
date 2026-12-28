@@ -52,6 +52,7 @@ export const projectsStatic: ProjectStatic[] = [
     mockBg: 'linear-gradient(135deg,#2A1B4D,#7C3AED)',
     emoji: '🚗',
     image: chegaJuntoImg,
+    chapter: true,
   },
   {
     tagBg: '#354F3A',

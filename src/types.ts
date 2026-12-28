@@ -25,6 +25,8 @@ export interface Project {
   isRepo?: boolean;
   /** shown in the featured block, with the role played on it */
   featured?: 'frontend' | 'backend';
+  /** entra como capítulo grande mesmo sem papel declarado */
+  chapter?: boolean;
 }
 
 export interface SkillGroup {
