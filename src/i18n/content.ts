@@ -214,7 +214,7 @@ export const content: Record<Lang, Content> = {
     skills: {
       title: 'Stack',
       subtitle: 'O que uso com confiança no dia a dia.',
-      groups: [{ title: 'Front-end' }, { title: 'Back-end' }],
+      groups: [{ title: 'Front-end e mobile' }, { title: 'Back-end e dados' }, { title: 'Ferramentas' }],
     },
     experience: {
       title: 'Trajetória',
@@ -362,7 +362,7 @@ export const content: Record<Lang, Content> = {
     skills: {
       title: 'Stack',
       subtitle: 'What I use with confidence every day.',
-      groups: [{ title: 'Front-end' }, { title: 'Back-end' }],
+      groups: [{ title: 'Front-end & mobile' }, { title: 'Back-end & data' }, { title: 'Tools' }],
     },
     experience: {
       title: 'Journey',
@@ -510,7 +510,7 @@ export const content: Record<Lang, Content> = {
     skills: {
       title: 'Stack',
       subtitle: 'Lo que uso con confianza en el día a día.',
-      groups: [{ title: 'Front-end' }, { title: 'Back-end' }],
+      groups: [{ title: 'Front-end y móvil' }, { title: 'Back-end y datos' }, { title: 'Herramientas' }],
     },
     experience: {
       title: 'Trayectoria',

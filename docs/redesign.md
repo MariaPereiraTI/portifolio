@@ -20,11 +20,11 @@ Um portfólio de acabamento alto, com estética própria, sem encher a página d
 | --- | --- | --- |
 | 1 | Abertura | Nome, função, uma ação ("Ver projetos"), status e formação |
 | 2 | Projetos | Quatro capítulos (Xiaolee Mobile, TrackFund3, ChainPlay, ChegaJunto) e uma lista de texto com os demais |
-| 3 | Sobre | Bio e Stack (TypeScript, React, React Native, Tailwind, Python, FastAPI), com logos |
+| 3 | Sobre | Bio e Stack em três grupos (Front-end e mobile, Back-end e dados, Ferramentas), com logos quando existem |
 | 4 | Trajetória | Experiência (linha do tempo com painel fixo) e conquistas |
 | 5 | Contato | Título grande, e-mail e links |
 
-A Stack lista só o que é usado com confiança. Os papéis são: Xiaolee Mobile (front-end), TrackFund3 (só back-end), ChainPlay (só front-end).
+Os papéis são: Xiaolee Mobile (front-end), TrackFund3 (só back-end), ChainPlay (só front-end).
 
 ## Fundo animado (`ScrollBackground.tsx`, `lib/frames.ts`)
 
