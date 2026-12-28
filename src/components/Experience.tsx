@@ -1,6 +1,6 @@
 import type { ExperienceEntry } from '../types';
 import { experienceStatic } from '../data/experience';
-import ExperienceItem from './ExperienceItem';
+import ExperienceTimeline from './ExperienceTimeline';
 import HighlightCard from './HighlightCard';
 import SectionHeading from './SectionHeading';
 import Section from './Section';
@@ -14,11 +14,7 @@ export default function Experience() {
   return (
     <Section id="trajetoria">
       <SectionHeading title={t.experience.title} />
-      <div>
-        {experience.map((item) => (
-          <ExperienceItem key={item.company} item={item} />
-        ))}
-      </div>
+      <ExperienceTimeline items={experience} />
       <h3 className="mb-2 mt-20 text-[22px] font-semibold text-paper">{t.experience.achievementsTitle}</h3>
       <div>
         {t.about.highlights.map((highlight) => (
