@@ -5,7 +5,7 @@ const GRAIN =
   "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -0.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")";
 
 /** Escurecimento máximo do fundo. No desktop o texto fica numa coluna à esquerda com uma sombra própria, então o fundo pode respirar. */
-const darken = () => (innerWidth >= 768 ? 0.42 : 0.64);
+const darken = () => (innerWidth >= 768 ? 0.42 : 0.55);
 /** Em telas largas a personagem desloca-se para a direita, liberando a coluna do texto. */
 const offset = (width: number, height: number) => (width / height > 1.15 ? width * 0.12 : 0);
 
@@ -46,6 +46,14 @@ export default function ScrollBackground() {
       const { width, height } = canvas;
       const sx = width / bitmap.width;
       const sy = height / bitmap.height;
+      if (innerWidth < 768) {
+        // celular: close no rosto, cobrindo a tela inteira e centralizado nele (o nariz fica no meio do quadro)
+        const scale = Math.max(sx, sy);
+        const w = bitmap.width * scale;
+        const h = bitmap.height * scale;
+        ctx.drawImage(bitmap, (width - w) / 2, (height - h) / 2, w, h);
+        return;
+      }
       // cobre a tela, sem cortar o gesto inteiro em celulares estreitos
       const scale = Math.min(Math.max(sx, sy), Math.min(sx, sy) * 1.9);
       const w = bitmap.width * scale;
