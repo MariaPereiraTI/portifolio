@@ -18,7 +18,10 @@ const loUrls = sorted(
 const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
 const frugal = !!connection && (!!connection.saveData || /^(slow-2g|2g|3g)$/.test(connection.effectiveType ?? ''));
 
-const wide = innerWidth * Math.min(devicePixelRatio || 1, 2) > 1500 && !frugal;
+/** Celular em pé: só o miolo do quadro (o rosto) aparece, então ele é recortado e decodificado em boa resolução. */
+const isPortrait = () => innerWidth < 768;
+const CROP = { x: 0.28, w: 0.44 };
+const wide = (isPortrait() || innerWidth * Math.min(devicePixelRatio || 1, 2) > 1500) && !frugal;
 const urls = wide ? hiUrls : loUrls;
 
 export const FRAME_COUNT = urls.length;
@@ -34,7 +37,11 @@ let width = 0;
 let center = 0;
 let started = false;
 
-const targetWidth = () => Math.min(Math.ceil(innerWidth * Math.min(devicePixelRatio || 1, 1.25)), 1440);
+const targetWidth = () =>
+  isPortrait()
+    ? // o recorte cobre a altura da tela: largura = altura * 16/9 * fração recortada
+      Math.min(Math.ceil(innerHeight * Math.min(devicePixelRatio || 1, 2) * (16 / 9) * CROP.w), 1100)
+    : Math.min(Math.ceil(innerWidth * Math.min(devicePixelRatio || 1, 1.25)), 1440);
 
 function blobOf(i: number) {
   let blob = blobs.get(i);
@@ -62,7 +69,19 @@ async function decode(i: number) {
   decoding.add(i);
   const forWidth = width;
   try {
-    const bitmap = await createImageBitmap(await blobOf(i), { resizeWidth: forWidth, resizeQuality: 'high' });
+    const blob = await blobOf(i);
+    let bitmap: ImageBitmap;
+    if (isPortrait()) {
+      // tamanho de origem conhecido (hi 2560×1440, lo 1280×720): recorta direto, sem decodificar o quadro inteiro
+      const W = urls === hiUrls ? 2560 : 1280;
+      const H = (W * 9) / 16;
+      bitmap = await createImageBitmap(blob, Math.round(W * CROP.x), 0, Math.round(W * CROP.w), H, {
+        resizeWidth: forWidth,
+        resizeQuality: 'high',
+      });
+    } else {
+      bitmap = await createImageBitmap(blob, { resizeWidth: forWidth, resizeQuality: 'high' });
+    }
     if (forWidth !== width) return bitmap.close();
     bitmaps.set(i, bitmap);
     evict();
