@@ -16,14 +16,14 @@ export default function Contact() {
   const t = useContent();
 
   return (
-    <Section id="contato" className="bg-paper text-ink">
+    <Section id="contato" className="bg-sage text-ink">
       <RevealGroup>
         <h2 className="heading-condensed m-0 mb-8 max-w-[9em] text-display text-ink">
           <span className="mask-line block overflow-hidden pb-[0.14em] -mb-[0.14em]">
             <span>{t.contact.title}</span>
           </span>
         </h2>
-        <p style={step(2)} className="reveal-item m-0 mb-12 max-w-[30em] text-lead text-ink/75">
+        <p style={step(2)} className="reveal-item m-0 mb-12 max-w-[30em] text-lead text-ink/85">
           {t.contact.subtitle}
         </p>
         <a
