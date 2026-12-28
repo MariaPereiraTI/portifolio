@@ -182,12 +182,12 @@ export const content: Record<Lang, Content> = {
         {
           tag: 'App Mobile · IA & Web3',
           title: 'Xiaolee Mobile',
-          desc: 'Versão mobile do assistente de IA Xiaolee, com download disponível direto na landing page da plataforma.',
+          desc: 'Versão mobile do assistente de IA Xiaolee. Levei o app ao hackathon, e isso rendeu à ParaDevs a vaga na aceleração ARC.',
         },
         {
           tag: 'Landing Page & App · Mobilidade',
           title: 'ChegaJunto',
-          desc: 'Landing page e app mobile (React Native) de caronas universitárias com recompensas em cripto na Solana, com piloto ativo no campus da UESPI.',
+          desc: 'App de caronas universitárias com recompensas em cripto na Solana, em piloto ativo na UESPI. 3º lugar nacional no hackathon da Superteam Solana.',
         },
         {
           tag: 'Bot · Web3',
@@ -330,12 +330,12 @@ export const content: Record<Lang, Content> = {
         {
           tag: 'Mobile App · AI & Web3',
           title: 'Xiaolee Mobile',
-          desc: 'Mobile version of the Xiaolee AI assistant, available to download straight from the platform landing page.',
+          desc: 'Mobile version of the Xiaolee AI assistant. I brought the app to the hackathon, and it earned ParaDevs a place in the ARC acceleration.',
         },
         {
           tag: 'Landing Page & App · Mobility',
           title: 'ChegaJunto',
-          desc: 'Landing page and mobile app (React Native) for university carpooling with crypto rewards on Solana, with an active pilot at the UESPI campus.',
+          desc: 'A university carpooling app with crypto rewards on Solana, in an active pilot at UESPI. 3rd place nationally at the Superteam Solana hackathon.',
         },
         {
           tag: 'Bot · Web3',
@@ -478,12 +478,12 @@ export const content: Record<Lang, Content> = {
         {
           tag: 'App Móvil · IA & Web3',
           title: 'Xiaolee Mobile',
-          desc: 'Versión móvil del asistente de IA Xiaolee, con descarga disponible directamente desde la landing page de la plataforma.',
+          desc: 'Versión móvil del asistente de IA Xiaolee. Llevé la app al hackathon, y eso le dio a ParaDevs un lugar en la aceleración ARC.',
         },
         {
           tag: 'Landing Page & App · Movilidad',
           title: 'ChegaJunto',
-          desc: 'Landing page y app móvil (React Native) de viajes compartidos universitarios con recompensas en cripto en Solana, con piloto activo en el campus de la UESPI.',
+          desc: 'App de viajes compartidos universitarios con recompensas en cripto en Solana, en piloto activo en la UESPI. 3er lugar nacional en el hackathon de Superteam Solana.',
         },
         {
           tag: 'Bot · Web3',
